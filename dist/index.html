@@ -218,7 +218,7 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
   </div>
   <p class="credit-row">사진 Douglas Fehr · Deliberate Directions · Lumin Osity · Unsplash</p>
   <nav class="index" aria-label="페이지 목록">
-    <a href="#method"><b>작동 원리</b><span>계산은 규칙이 하고 글을 읽고 쓰는 일만 Deep Agents가 맡습니다. 그 답도 원문과 장부에 다시 대조합니다.</span><em></em></a>
+    <a href="#method"><b>작동 원리</b><span>계산은 규칙이 하고 글을 읽고 쓰는 일만 AI가 맡습니다. 그 답도 원문과 장부에 다시 대조합니다.</span><em></em></a>
     <a href="#evaluation"><b>평가</b><span>말해야 할 때 말하고 아닐 때 참았는지 사건 45개로 재고 버리는 양이 줄어드는지 300가지 일주일로 흘려 봤습니다.</span><em></em></a>
     <a href="#evidence"><b>근거</b><span>가정 폐기 통계와 식품별 탄소 계수와 소비기한 표시제의 출처입니다.</span><em></em></a>
     <a href="#records"><b>실행 기록</b><span>모든 판단의 입력과 근거와 도구 호출과 행동을 남깁니다.</span><em id="mini-rec">0건</em></a>
@@ -305,9 +305,9 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
           <label>받은 시각<input type="datetime-local" id="m-at" required></label>
           <label>제목<input id="m-subj" required placeholder="[마켓] 배송 완료 안내" autocomplete="off"></label>
           <label>본문<textarea id="m-body" required placeholder="- 품목 수량 (소비기한 2026.12.20) 형식의 줄이 있으면 읽습니다"></textarea></label>
-          <div class="btns"><button class="go">판단하기</button><button type="button" id="m-ex">예시 채우기</button><button type="button" id="m-ex2">쇼핑몰 HTML 메일 예시</button></div>
+          <div class="btns"><button class="go">판단하기</button><button type="button" id="m-ex">예시 채우기</button><button type="button" id="m-ex2">쇼핑몰 메일 예시</button></div>
           <div class="imp"><label class="filebtn">내 메일 · 일정 파일 불러오기<input type="file" id="imp" accept=".eml,.ics,message/rfc822,text/calendar" multiple></label>
-            <p class="small">메일 앱에서 저장한 .eml과 캘린더에서 내보낸 .ics를 이 브라우저 안에서만 읽습니다. 장보기 메일이 아니면 본문을 버리고 외박과 외식이 아닌 일정은 넣지 않습니다.</p><p class="small" id="imp-out" role="status"></p></div>
+            <p class="small">메일 앱에서 저장한 메일 파일과 캘린더에서 내보낸 일정 파일을 이 브라우저 안에서만 읽습니다. 장보기 메일이 아니면 본문을 버리고 외박과 외식이 아닌 일정은 넣지 않습니다.</p><p class="small" id="imp-out" role="status"></p></div>
         </form>
         <form class="form" id="f-cal" hidden>
           <label>일정 이름<input id="c-title" required placeholder="가족 여행" autocomplete="off"></label>
@@ -440,24 +440,24 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
 </div>
 
 <div class="page" data-page="method">
-<header class="phead photo" style="--ph:url('https://images.unsplash.com/photo-1591189863430-ab87e120f312?auto=format&fit=crop&w=2000&q=72')"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>작동 원리</span></nav><h1>LLM은 한가운데 한 칸만 맡습니다</h1><p>계산은 규칙이 하고 글을 읽고 쓰는 일만 Deep Agents가 합니다. 그 답도 다음 칸에서 원문과 장부에 다시 대조합니다.</p></div></header>
+<header class="phead photo" style="--ph:url('https://images.unsplash.com/photo-1591189863430-ab87e120f312?auto=format&fit=crop&w=2000&q=72')"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>작동 원리</span></nav><h1>AI는 한가운데 한 칸만 맡습니다</h1><p>계산은 규칙이 하고 글을 읽고 쓰는 일만 AI가 합니다. 그 답도 다음 칸에서 원문과 장부에 다시 대조합니다.</p></div></header>
 <section class="band howband" id="sec-method"><div class="wrap">
-  <div class="sec-head"><div><h2>LLM은 한가운데 한 칸만 맡습니다</h2><p>계산은 규칙이 하고 글을 읽고 쓰는 일만 Deep Agents가 합니다. 그 답도 다음 칸에서 원문과 장부에 다시 대조합니다.</p></div></div>
+  <div class="sec-head"><div><h2>AI는 한가운데 한 칸만 맡습니다</h2><p>계산은 규칙이 하고 글을 읽고 쓰는 일만 AI가 합니다. 그 답도 다음 칸에서 원문과 장부에 다시 대조합니다.</p></div></div>
   <ol class="flow" style="padding:0">
     <li><b>수집</b><p>장보기 메일과 영수증과 캘린더 변경과 먹은 기록과 아침 예약 시각과 사용자 질문을 이벤트로 받습니다.</p></li>
     <li><b>장부</b><p>냉장고 재료와 남은 끼니 수와 소비기한 그리고 일정과 주문번호를 저장합니다.</p></li>
-    <li><b>사전 차단</b><p>장보기가 아닌 메일과 재발송과 미정 일정은 거릅니다. 예상 폐기가 0g이면 LLM을 부르지 않습니다.</p></li>
-    <li class="llm"><b>LLM 판단</b><p>라우터가 모델 등급을 고릅니다. 식단 단계에서는 책임자 에이전트가 할 일을 적고 끼니 이름은 저가 하위 에이전트에게 나눔 메시지는 상위 하위 에이전트에게 맡깁니다.</p></li>
+    <li><b>사전 차단</b><p>장보기가 아닌 메일과 재발송과 미정 일정은 거릅니다. 예상 폐기가 0g이면 AI를 부르지 않습니다.</p></li>
+    <li class="llm"><b>AI 판단</b><p>일의 크기에 맞춰 모델을 고릅니다. 끼니 이름과 나눔 메시지처럼 글을 쓰는 일만 AI가 맡습니다.</p></li>
     <li><b>근거 확인</b><p>품목 줄과 소비기한 숫자가 원문에 있는지 요리 재료가 냉장고에 있는지 대조해 틀리면 버립니다.</p></li>
     <li><b>알림</b><p>출발이 3일 안이면 즉시 알리고 그보다 멀면 아침 브리핑에 묶습니다. 실행은 승인 뒤에만 합니다.</p></li>
   </ol>
   <div class="rules">
     <div><h3>조용함이 기본값</h3><p>예상 폐기가 0g이면 아무 말도 하지 않습니다. 거절한 위험은 더 커지지 않는 한 다시 묻지 않습니다.</p></div>
-    <div><h3>근거 없는 말은 버림</h3><p>LLM이 원문에 없는 품목이나 날짜를 말하면 장부에 넣지 않고 실행 기록에 폐기로 남깁니다.</p></div>
-    <div><h3>밖으로 나가는 일은 승인 뒤</h3><p>에이전트에게는 읽기 도구만 줍니다. 식단 일정 등록과 냉동 할 일과 나눔 메시지 초안은 서버가 승인 뒤에만 만듭니다. 항목마다 골라 승인할 수 있고 다음 사건 전까지 되돌릴 수 있습니다. 메시지는 사람이 직접 보냅니다.</p></div>
+    <div><h3>근거 없는 말은 버림</h3><p>AI가 원문에 없는 품목이나 날짜를 말하면 장부에 넣지 않고 실행 기록에 폐기로 남깁니다.</p></div>
+    <div><h3>밖으로 나가는 일은 승인 뒤</h3><p>AI는 냉장고와 일정을 읽기만 합니다. 식단 일정 등록과 냉동 할 일과 나눔 메시지 초안은 서버가 승인 뒤에만 만듭니다. 항목마다 골라 승인할 수 있고 다음 사건 전까지 되돌릴 수 있습니다. 메시지는 사람이 직접 보냅니다.</p></div>
   </div>
   <div class="router">
-    <div><h3>LLM 라우터와 승격</h3><p style="margin-top:8px;color:var(--mute)">모든 일을 비싼 모델에 맡기지 않습니다. 평소에는 저가 모델이 맡고 근거 확인에서 어긋나면 그때만 상위 모델로 올립니다. 어떤 모델을 왜 골랐는지는 실행 기록에 남습니다.</p></div>
+    <div><h3>필요할 때만 더 좋은 모델로</h3><p style="margin-top:8px;color:var(--mute)">모든 일을 비싼 모델에 맡기지 않습니다. 평소에는 저가 모델이 맡고 근거 확인에서 어긋나면 그때만 상위 모델로 올립니다. 어떤 모델을 왜 골랐는지는 실행 기록에 남습니다.</p></div>
     <div class="scroll"><table class="stack"><thead><tr><th>상황</th><th>처음 모델</th><th>승격 조건</th></tr></thead><tbody>
       <tr><td>평범한 장보기 메일 판독</td><td><span class="tier low">저가</span></td><td>원문과 맞지 않는 품목이 있거나 식품 줄을 다 읽지 못하면 상위로</td></tr>
       <tr><td>본문 1,500자 초과 또는 품목 13개 이상</td><td><span class="tier high">상위</span></td><td>처음부터 상위</td></tr>
@@ -469,32 +469,8 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
   </div>
   <div class="edf">
     <div><h3>예상 폐기량은 이렇게 셉니다</h3><p style="margin-top:8px;color:var(--mute)">집에서 먹을 끼니와 냉장고 재료를 최소 비용 흐름으로 짝지어 버려지는 무게가 가장 작아지게 배정합니다. 처음 만든 v1은 소비기한이 이른 재료부터 채우는 탐욕 배정이었는데 평가에서 외식 사건 5건에 헛알림을 내 v2로 바꿨습니다. 배정되지 못한 분량을 버려질 양으로 보고 무게에 식품별 탄소 계수를 곱합니다. 재료를 끼니 분량 단위로 나누는 것은 단순화이며 실제 식습관과는 차이가 있습니다.</p></div>
-    <pre>출발점 → 재료 i   용량 = 남은 끼니 분량
-재료 i → 끼니 t   용량 1   (소비기한 ≥ 그날일 때만)
-끼니 t → 도착점   용량 = 한 끼 재료 수
-비용   = 재료 1분량의 무게만큼 음수
-최소 비용 흐름 = 가장 많은 무게를 먹는 배정
-
-버려질 g   = 무게 × 남은 끼니 / 전체 끼니
-버려질 CO2e = 버려질 kg × 식품별 kgCO2e/kg
-
-처방: 냉동 가능한 재료는 냉동으로 빼고 다시 배정
-      그래도 남는 재료만 나눔 메시지로</pre>
   </div>
-  <div class="edf">
-    <div><h3>실제 메일함과 캘린더에 붙이기</h3><p style="margin-top:8px;color:var(--mute)">시연은 사건 파일을 재생하지만 같은 형식으로 실제 입력을 받습니다. 실시간 데모에서 .eml과 .ics 파일을 바로 불러올 수 있고 서버에서는 IMAP으로 메일함을 읽기 전용으로 엽니다. 장보기 메일이 아니면 본문을 저장하지 않고 외박과 외식이 아닌 일정은 버립니다. 쇼핑몰 HTML 메일과 긴 상품명과 200g x 2봉 같은 표기는 글로 바꾼 뒤 읽습니다.</p></div>
-    <pre>python scripts/ingest.py \
-  --imap imap.gmail.com --user 주소 --days 7 \
-  --ics 내캘린더.ics -o field/나/events.json
-
-NAMKIM_EVENTS=field/나/events.json \
-  python scripts/replay.py --decide ask
-
-일정 분류
-  날짜가 바뀌고 12시간 이상    → 집을 비움
-  끼니 시각 + 저녁 · 약속 · 회식 → 외식
-  그 밖                         → 냉장고와 무관 · 버림</pre>
-  </div>
+  
 </div></section>
 <div class="wrap"><a class="nextpage" href="#evaluation"><span class="small">다음</span><b>평가</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div>
@@ -547,7 +523,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;
   <ol class="limits">
     <li>정답 계산기와 v2는 같은 목표를 씁니다. 그래서 변화 유형의 만점은 실력의 증거라기보다 구현이 설계대로 돈다는 확인에 가깝습니다. 의미 있는 비교는 같은 정답에 대해 v1과 비교 대상이 얼마나 틀리는가입니다.</li>
     <li>평가 세트는 직접 만든 가상 사건이라 실제 사용자의 메일과 일정 분포를 대표하지 않습니다.</li>
-    <li>라우터 표는 데모 판독기 기준입니다. 실제 모델의 재현율은 키를 넣고 <code>python eval/router_bench.py --agent</code>로 다시 재야 하며 승격 기준값도 그 결과로 정해야 합니다.</li>
+    <li>모델 고르기 표는 데모 판독기로 잰 값입니다. 실제 모델로 다시 재야 정확한 기준값을 정할 수 있습니다.</li>
   </ol>
 </div></section>
 <div class="wrap"><a class="nextpage" href="#evidence"><span class="small">다음</span><b>근거</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -571,13 +547,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;
 
 <style>.logband{background:transparent}.real{margin-top:24px;border:1px solid #1f1c1912;border-top-color:#6e625340;border-radius:20px;padding:20px;background:#1f1c1905}.real h3{margin:0 0 6px}.real p{font-size:14px;color:#4a453f;line-height:1.6}.real .bdg{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid currentColor;margin-bottom:10px}.real .bdg.wait{color:var(--butter)}.real .bdg.done{color:#2e7a57}</style>
 <div class="page" data-page="records">
-<header class="phead"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>실행 기록</span></nav><h1>모든 판단은 기록으로 남습니다</h1><p>입력과 확인한 근거와 도구 호출과 최종 행동 또는 보류 사유를 사건마다 남깁니다. 서버로 실행하면 out/trace.jsonl에 같은 내용이 쌓입니다.</p></div></header>
+<header class="phead"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>실행 기록</span></nav><h1>모든 판단은 기록으로 남습니다</h1><p>입력과 확인한 근거와 도구 호출과 최종 행동 또는 보류 사유를 사건마다 남깁니다.</p></div></header>
 <section class="band logband" id="sec-records"><div class="wrap">
-  <div class="sec-head"><div><h2>실행 기록</h2><p>입력과 확인한 근거와 도구 호출과 최종 행동 또는 보류 사유를 사건마다 남깁니다. 서버로 실행하면 out/trace.jsonl에 같은 내용이 쌓입니다.</p></div>
-    <div class="btns"><button id="copy">기록 JSONL 복사</button><span class="small" id="copied" role="status"></span></div></div>
+  <div class="sec-head"><div><h2>실행 기록</h2><p>입력과 확인한 근거와 도구 호출과 최종 행동 또는 보류 사유를 사건마다 남깁니다.</p></div>
+    </div>
   <div class="real" id="real"></div>
   <h3 style="margin-top:36px">이 브라우저에서 돌린 기록</h3>
-  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>시각</th><th>사건</th><th>행동</th><th>이유</th><th>라우터 · 도구</th><th>근거</th></tr></thead><tbody id="log-rows"></tbody></table></div>
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>시각</th><th>사건</th><th>행동</th><th>이유</th><th>처리</th><th>근거</th></tr></thead><tbody id="log-rows"></tbody></table></div>
 </div></section>
 <div class="wrap"><a class="nextpage" href="#home"><span class="small">다음</span><b>처음으로</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div>
@@ -601,7 +577,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;
   <div class="fbrand"><a class="logo" href="#home">남김없이</a><p>일정이 바뀌면 냉장고가 먼저 압니다. 버려질 음식이 생길 때만 말을 거는 개인 비서입니다.</p></div>
   <nav aria-label="바닥 메뉴"><h4>둘러보기</h4><a href="#planner">미리 재보기</a><a href="#live">실시간 데모</a><a href="#method">작동 원리</a><a href="#evaluation">평가</a><a href="#evidence">근거</a><a href="#records">실행 기록</a></nav>
   <div><h4>근거 자료</h4><a href="https://www.unep.org/resources/publication/food-waste-index-report-2024">UNEP 2024</a><a href="https://ourworldindata.org/grapher/ghg-per-kg-poore">Poore &amp; Nemecek 2018</a><a href="https://doi.org/10.1016/j.jclepro.2016.04.082">Clune 외 2017</a><a href="https://www.korea.kr/news/healthView.do?newsId=148911057">식약처 소비기한 표시제</a></div>
-  <div><h4>출품</h4><p>2026 LangChain Personal Agent Hackathon</p><p>Deep Agents · FastAPI</p></div>
+  <div><h4>출품</h4><p>2026 LangChain Personal Agent Hackathon</p></div>
   <p class="fnote">민지와 메일과 일정은 시연용 가상 데이터입니다. 실제 모델 실행 기록과 사람 라벨과 실사용 결과는 평가와 실행 기록 페이지에 측정한 그대로 표시합니다.</p>
 </div></footer>
 
@@ -1061,7 +1037,7 @@ function render(st){
   if(!st.preview)view='now';$('seg').hidden=!st.preview;for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===view);
   $('delta').innerHTML=st.preview?`<s>${fmtG(st.risk.grams)}</s> → <b>${fmtG(st.preview.risk.grams)}</b>`:'';
   $('clocknow').textContent=`· ${md(st.clock)} ${hm(st.clock)} 기준`;
-  $('mode').textContent=LOCAL?'브라우저 데모 · 규칙 판단':(st.mode==='agent'?'Deep Agents · '+st.model:'데모 규칙 모드 · LLM 없음');
+  $('mode').textContent=LOCAL?'브라우저 데모 · 규칙 판단':(st.mode==='agent'?'AI 판단':'규칙 판단');
   drawClock();
   const last={};for(const t of st.traces)if(t.type!=='decision')last[t.event_id]=t.action;
   $('events').innerHTML=st.events.map(e=>{const a=last[e.id],k=e.source==='user'?'user':e.type;
@@ -1100,7 +1076,7 @@ function render(st){
   $('mini-rec').textContent=st.traces.length+'건';
   try{storyPaint()}catch(e){console.error(e)}
   $('log-rows').innerHTML=st.traces.slice().reverse().map(t=>`<tr><td class="nowrap">${md(t.at)} ${hm(t.at)}</td><td>${esc(t.title)}</td><td><b class="res-${esc(t.action)}">${ACT[t.action]||esc(t.action)}</b></td><td>${esc(t.reason)}</td>
-    <td>${(t.route||[]).map(r=>`<span class="tier ${esc(r.tier)}" style="display:inline-block;margin:0 4px 4px 0">${TIER[r.tier]||esc(r.tier)}</span>`).join('')}${t.tool_calls.map(c=>esc(c.tool)).join(', ')}</td><td>${t.evidence.map(e=>`<span class="${e.verified?'ok':'no'}">${esc(e.quote)}</span>`).join('<br>')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">기록 없음</td></tr>';
+    <td>${(t.route||[]).map(r=>`<span class="tier ${esc(r.tier)}" style="display:inline-block;margin:0 4px 4px 0">${TIER[r.tier]||esc(r.tier)}</span>`).join('')}</td><td>${t.evidence.map(e=>`<span class="${e.verified?'ok':'no'}">${esc(e.quote)}</span>`).join('<br>')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">기록 없음</td></tr>';
 }
 const tv={};
 function tween(id,to,fmt){const el=$(id),from=tv[id]??0;tv[id]=to;if(reduce||from===to){el.textContent=fmt(to);return}
@@ -1112,7 +1088,7 @@ const wait=t=>new Promise(r=>setTimeout(r,reduce?0:t));
 async function showLane(t){
   $('lanesub').textContent=t.title;$('verdict').innerHTML='';$('evid').innerHTML='';
   const names=t.type==='decision'?t.stages.map(s=>s.stage):STAGES,by={};for(const s of t.stages)by[s.stage]=s;
-  $('lane').innerHTML=names.map((n,i)=>`<li class="st" id="st${i}"><span class="n">${i+1}</span><span><b>${esc(n)} <span class="r"></span></b><span class="dt"></span></span></li>`).join('');
+  $('lane').innerHTML=names.map((n,i)=>`<li class="st" id="st${i}"><span class="n">${i+1}</span><span><b>${esc(n.replace('LLM','AI'))} <span class="r"></span></b><span class="dt"></span></span></li>`).join('');
   for(let i=0;i<names.length;i++){await wait(230);const s=by[names[i]],el=$('st'+i);
     if(!s){el.querySelector('.r').textContent='· 건너뜀';continue}
     el.classList.add('lit');if(s.result==='차단')el.classList.add('cut');el.querySelector('.r').textContent='· '+s.result;el.querySelector('.dt').textContent=s.detail}
@@ -1121,7 +1097,7 @@ async function showLane(t){
 }
 const TIER={low:'저가 모델',high:'상위 모델',rule:'규칙'};
 function routeHtml(t){if(!t.route||!t.route.length)return '';
-  return `<li class="route" style="list-style:none"><b style="margin-right:4px">라우터</b>${t.route.map((r,i)=>`${i?'<span aria-hidden="true">→</span>':''}<span class="tier ${esc(r.tier)}">${esc(r.task)} · ${TIER[r.tier]||esc(r.tier)}</span>`).join('')}${t.route.map(r=>`<span class="why">${TIER[r.tier]||''} · ${esc(r.why)}${r.result?' · '+esc(r.result):''}</span>`).join('')}</li>`}
+  return '';`<li class="route" style="list-style:none"><b style="margin-right:4px">라우터</b>${t.route.map((r,i)=>`${i?'<span aria-hidden="true">→</span>':''}<span class="tier ${esc(r.tier)}">${esc(r.task)} · ${TIER[r.tier]||esc(r.tier)}</span>`).join('')}${t.route.map(r=>`<span class="why">${TIER[r.tier]||''} · ${esc(r.why)}${r.result?' · '+esc(r.result):''}</span>`).join('')}</li>`}
 async function act(fn){
   if(busy)return;busy=true;render(S);$('f-err').textContent='';
   try{const res=await fn();busy=false;render(res.state);if(innerWidth<1080&&!reduce)document.querySelector('.lanebox').scrollIntoView({block:'start'});await showLane(res.trace)}
@@ -1204,7 +1180,6 @@ $('imp').addEventListener('change',async e=>{const files=[...e.target.files];e.t
   for(let i=0;i<evs.length;i++){if(i<evs.length-1){try{render((await api('/api/events',evs[i])).state)}catch(err){$('f-err').textContent=err.message}}else await act(()=>api('/api/events',evs[i]))}});
 $('f-cal').onsubmit=e=>{e.preventDefault();act(()=>api('/api/events',{type:'calendar',op:'add',at:iso(ms(S.clock)+5*6e4),event:{title:$('c-title').value,kind:$('c-kind').value,status:$('c-status').value,start:$('c-start').value,end:$('c-end').value}}))};
 $('f-eat').onsubmit=e=>{e.preventDefault();const v=$('e-amt').value;act(()=>api('/api/events',{type:'consume',at:$('e-at').value,item:$('e-item').value,amount:v==='all'?'all':+v}))};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(S.traces.map(t=>JSON.stringify(t)).join('\n'));$('copied').textContent='복사됨'}catch{$('copied').textContent='복사가 막혀 있습니다'}};
 /* ---------- 시간 감기 ---------- */
 let tStep=0;
 function scrubTime(){return tStep?iso(ms(S.clock)+tStep*12*36e5):null}
@@ -1261,10 +1236,10 @@ async function paintEval(){if(!$('ev-cards')||$('ev-cards').dataset.done)return;
   $('ev-cat').innerHTML=Object.entries(R.by_category).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.n}</td><td class="n">${c(v.agent)}</td><td class="n">${c(v['알림형'])}</td><td class="n">${c(v['소비기한형'])}</td></tr>`).join('');
   const g=R.v1_greedy.greedy_vs_optimal;
   $('ev-v1').textContent=`처음 만든 v1은 먼저 상하는 재료부터 끼니에 채우는 탐욕 배정이었습니다. 평가를 돌려 보니 외식 사건 ${R.v1_greedy.agent.false_alarms}건에서 버릴 필요가 없는데 알림을 보냈습니다. 최적 배정과 비교하면 위험을 평균 ${g.mean_gap_g}g 최대 ${g.max_gap_g}g 부풀렸고 같은 값을 낸 비율은 ${Math.round(g.equal_rate*100)}%였습니다. 그래서 끼니와 재료를 최소 비용 흐름으로 짝짓는 v2로 바꿨고 무작위 60건에서 전수 탐색과 결과가 모두 같음을 확인했습니다.`;
-  const B=E.router;if(B){$('ev-rsub').textContent=`영수증 ${B.n_receipts}장 품목 ${B.n_items}개 · 저가만 재현율 ${f(B.low_recall)} · 라우터 ${f(B.router_recall)} · 상위 호출 비율 ${f(B.escalation_rate)} · 승격 신호가 켜졌을 때 저가가 실제로 놓친 비율 ${f(B.escalation_hit)}`;
+  const B=E.router;if(B){$('ev-rsub').textContent=`영수증 ${B.n_receipts}장 품목 ${B.n_items}개 · 저가만 재현율 ${f(B.low_recall)} · 모델 고르기 적용 ${f(B.router_recall)} · 상위 호출 비율 ${f(B.escalation_rate)} · 승격 신호가 켜졌을 때 저가가 실제로 놓친 비율 ${f(B.escalation_hit)}`;
     $('ev-router').innerHTML=B.rows.map(r=>`<tr><td>${esc(r.format)}</td><td class="n">${r.gold}</td><td class="n">${r.low_tp}</td><td class="n">${r.high_tp}</td><td>${r.escalate?'예':''}</td></tr>`).join('')}}
 
-function paintSim(E){const M=E.sim;if(!M){$('sim-sub').textContent='python eval/simulate.py를 돌리면 이 자리에 결과가 나옵니다.';return}
+function paintSim(E){const M=E.sim;if(!M){$('sim-sub').textContent='시뮬레이션 결과가 아직 없습니다.';return}
   const mx=Math.max(...M.summary.map(r=>r.waste_g));
   $('sim-sub').textContent=`무작위로 만든 장보기와 일정 ${M.n}가지를 네 방식에 똑같이 흘려 보낸 평균입니다. 계획 밖 끼니는 모두 같은 습관으로 먹고 남김없이는 일정이 생길 때만 끼어듭니다.`;
   $('sim-rows').innerHTML=M.summary.map(r=>`<div class="simrow${r.key==='namkim'?' me':''}"><span class="t">${esc(r.name)}</span><div class="simbar" role="img" aria-label="${esc(r.name)} 평균 ${r.waste_g}g"><i style="width:${mx?r.waste_g/mx*100:0}%"></i></div><span class="m">${r.waste_g}g</span>
@@ -1273,16 +1248,16 @@ function paintSim(E){const M=E.sim;if(!M){$('sim-sub').textContent='python eval/
   $('sim-note').textContent='줄어든 양의 상당 부분은 버리는 대신 냉동과 나눔으로 옮긴 것이고 냉동한 음식은 나중에 먹는다고 가정했습니다. 사람의 습관과 승인률은 가정값이라 실제 효과는 실사용 기록으로 다시 재야 합니다.'}
 function paintTodo(E){const R=E.report,B=E.router,H=E.human,F=E.field;
   const human=H?`<span class="bdg done">완료 · ${H.labelers}명</span><p>사람끼리 일치도 Fleiss kappa ${H.fleiss_kappa}. 다수결 사람 라벨과 비서의 일치율 ${H.agent_vs_human} · 정답 계산기와의 일치율 ${H.oracle_label_vs_human}.</p>`
-    :`<span class="bdg wait">준비됨 · 아직 0명</span><p>사건 ${E.label_cases||53}개를 비서의 답을 가린 시트로 만들었습니다. 친구들이 말해야 할지 참아야 할지 적으면 사람끼리의 일치도와 정답 계산기가 사람 직관과 맞는지를 잽니다.</p><p><code>eval/label_sheet.csv → python eval/score_human.py</code></p>`;
+    :`<span class="bdg wait">준비됨 · 아직 0명</span><p>사건 ${E.label_cases||53}개를 비서의 답을 가린 시트로 만들었습니다. 친구들이 말해야 할지 참아야 할지 적으면 사람끼리의 일치도와 정답 계산기가 사람 직관과 맞는지를 잽니다.</p>`;
   const field=F?F.map(f=>`<span class="bdg done">${esc(f.who)}</span><p>하루 평균 폐기 기준선 ${f['기준선 하루 평균 폐기 g']??'–'}g · 비서 기간 ${f['비서 기간 하루 평균 폐기 g']??'–'}g · 알림 ${f['알림 수']}번 · 쓸모 있다는 답 ${f['사용자가 쓸모 있다고 한 알림 비율']??'–'}</p>`).join('')+'<p class="small">참여자와 일수가 적어 효과의 증거가 아닌 사례 보고입니다.</p>'
-    :`<span class="bdg wait">준비됨 · 측정 전</span><p>참여자 2명에서 3명이 3일은 비서 없이 버린 음식만 적고 4일은 비서를 쓰며 알림이 쓸모 있었는지 적습니다. 실제 메일과 캘린더는 IMAP과 .ics로 읽습니다.</p><p><code>field/README.md</code></p>`;
+    :`<span class="bdg wait">준비됨 · 측정 전</span><p>참여자 2명에서 3명이 3일은 비서 없이 버린 음식만 적고 4일은 비서를 쓰며 알림이 쓸모 있었는지 적습니다. 실제 메일과 캘린더는 메일함과 일정 파일로 읽습니다.</p>`;
   const messy=B?B.rows.filter(r=>/HTML|긴 상품명/.test(r.format)):[];
-  const input=`<span class="bdg done">반영됨</span><p>쇼핑몰 HTML 메일과 [국산] 같은 꼬리표와 200g x 2봉 표기가 든 영수증 ${messy.length}종을 라우터 표에 더했습니다. 저가 판독은 ${messy.reduce((s,r)=>s+r.low_tp,0)}/${messy.reduce((s,r)=>s+r.gold,0)}개를 읽고 승격하면 모두 읽습니다. 다만 이 영수증도 직접 만든 것이라 실제 쇼핑몰 메일로 다시 재야 합니다.</p>`;
+  const input=`<span class="bdg done">반영됨</span><p>쇼핑몰 메일과 [국산] 같은 꼬리표와 200g x 2봉 표기가 든 영수증 ${messy.length}종을 판독 평가에 더했습니다. 저가 판독은 ${messy.reduce((s,r)=>s+r.low_tp,0)}/${messy.reduce((s,r)=>s+r.gold,0)}개를 읽고 승격하면 모두 읽습니다. 다만 이 영수증도 직접 만든 것이라 실제 쇼핑몰 메일로 다시 재야 합니다.</p>`;
   $('ev-todo').innerHTML=`<div class="td"><h4>사람이 매긴 정답</h4>${human}</div><div class="td"><h4>실제 사람의 일주일</h4>${field}</div><div class="td"><h4>지저분한 실제 메일</h4>${input}</div>`}
 async function paintReal(){if(!$('real')||$('real').dataset.done)return;let E=window.EVAL;if(!E){try{E=await (await fetch('/api/eval')).json()}catch{return}}if(!E)return;$('real').dataset.done=1;const X=E.real;
   $('real').innerHTML=X?`<h3>실제 모델로 돌린 기록</h3><span class="bdg done">${esc(X.at)} · ${esc(X.mode)}</span><p>저가 ${esc(X.low)} · 상위 ${esc(X.high)} · 기록 ${X.traces}건 · 승격 ${X.escalations}건 · LangSmith ${X.langsmith?esc(X.langsmith)+' 프로젝트':'키 없음 · 자체 기록만'}</p>
     <div class="scroll"><table class="evtab"><thead><tr><th>사건</th><th>행동</th><th>라우팅</th><th>승격</th><th>이유</th></tr></thead><tbody>${X.rows.map(r=>`<tr><td>${esc(r.event)}</td><td>${esc(r.action)}</td><td>${esc(r.route)}</td><td>${esc(r.escalated)}</td><td>${esc(r.reason)}</td></tr>`).join('')}</tbody></table></div>`
-   :`<h3>실제 모델로 돌린 기록</h3><span class="bdg wait">아직 없음</span><p>아래 표는 이 브라우저 안의 데모 판독기가 만든 기록입니다. LLM은 부르지 않았습니다. API 키를 .env에 넣고 <code>python scripts/run_real.py</code>를 돌리면 실제 저가와 상위 모델의 판단과 승격이 LangSmith와 이 자리에 남습니다.</p>`}
+   :`<h3>실제 모델로 돌린 기록</h3><span class="bdg wait">아직 없음</span><p>아래 표는 이 브라우저 안의 데모 판독기가 만든 기록입니다. AI는 부르지 않았습니다. 실제 AI로 돌린 기록이 생기면 이 자리에 함께 보입니다.</p>`}
 
 /* ---------- 사진으로 기한 ---------- */
 const PH={names:new Set(),img:null,ready:false};
@@ -1355,7 +1330,7 @@ function storyPaint(){if(!S||!$('st-card'))return;const T=S.traces,n=S.events.le
       <div class="st-kpi"><div><dt>냉장고 재료</dt><dd>${S.fridge.filter(i=>i.left>0).length}가지</dd></div><div><dt>지금 예상 폐기</dt><dd>${fmtG(S.risk.grams)}</dd></div></div>`;return}
   const t=T[SV],ev=S.events.find(e=>e.id===t.event_id),k=ev?(ev.source==='user'?'user':ev.type):'decision',isLast=SV===T.length-1;
   $('st-count').textContent=t.type==='decision'?'내 결정':`사건 ${S.events.findIndex(e=>e.id===t.event_id)+1} / ${n}`;
-  const stages=(t.stages||[]).map(x=>`<li class="${x.result==='차단'?'cut':''}"><b>${esc(x.stage)}</b><span>${esc(x.result)}</span></li>`).join('');
+  const stages=(t.stages||[]).map(x=>`<li class="${x.result==='차단'?'cut':''}"><b>${esc(x.stage.replace('LLM','AI'))}</b><span>${esc(x.result)}</span></li>`).join('');
   const pend=isLast&&t.action==='propose'&&window._PEND?`<div class="st-pend pendbox">${window._PEND}</div>`:'';
   const undo=isLast&&t.action==='execute'&&window._UNDO?`<div class="btns" style="margin-top:14px"><button data-undo>승인 되돌리기</button></div>`:'';
   const ans=t.answer&&t.action==='answer'?`<p class="st-answer">${esc(typeof t.answer==='string'?t.answer:(t.answer.text||t.answer.answer||''))}</p>`:'';
@@ -1388,7 +1363,7 @@ route();
   render(st);
   const F=window.CATALOG_VIEW;if(F)$('factors').innerHTML=F.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
   else{try{const c=await (await fetch('/api/catalog')).json();window.CATALOG_VIEW=c;$('factors').innerHTML=c.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}catch{}}
-}catch(e){$('mode').textContent='서버에 연결되지 않음';$('lanesub').textContent='python -m uvicorn app.main:app 으로 서버를 켜 주세요.'}})();
+}catch(e){$('mode').textContent='서버에 연결되지 않음';$('lanesub').textContent='잠시 뒤 새로고침해 주세요.'}})();
 }
 </script>
 <style>
