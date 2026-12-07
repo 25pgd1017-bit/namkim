@@ -101,7 +101,7 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
 <nav class="nav" id="nav" aria-label="주요 메뉴"><div class="wrap">
   <a class="logo" href="#home"><svg aria-hidden="true"><use href="#i-fridge"/></svg>남김없이</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="메뉴 열기"><span></span><span></span></button>
-  <div class="links" id="links"><a href="#planner" data-route="planner">미리 재보기</a><a href="#live" data-route="live">실시간 데모</a><a href="#photo" data-route="photo">사진으로 기한</a><a href="#method" data-route="method">작동 원리</a><a href="#evaluation" data-route="evaluation">평가</a><a href="#evidence" data-route="evidence">근거</a><a href="#records" data-route="records">실행 기록</a></div>
+  <div class="links" id="links"><a href="#planner" data-route="planner">미리 재보기</a><a href="#live" data-route="live">실시간 데모</a><a href="#ask" data-route="ask">AI에게 묻기</a><a href="#photo" data-route="photo">사진으로 기한</a><a href="#method" data-route="method">작동 원리</a><a href="#evaluation" data-route="evaluation">평가</a><a href="#evidence" data-route="evidence">근거</a><a href="#records" data-route="records">실행 기록</a></div>
 </div></nav>
 
 <style>
@@ -147,6 +147,7 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
     <p class="cover-lead">일정이 바뀌어 집을 비우게 되면 버려질 음식부터 알려 주는 개인 비서입니다.</p>
     <nav class="launch" aria-label="바로 가기">
       <a href="#live" class="lt main"><b>하루 데모</b><span>사건 9개를 한 장씩 넘겨 봐요</span></a>
+      <a href="#ask" class="lt"><b>AI에게 묻기</b><span>냉장고를 아는 AI와 대화</span></a>
       <a href="#photo" class="lt"><b>사진으로 기한</b><span>유통기한과 소비기한 비교</span></a>
       <a href="#planner" class="lt"><b>떠나기 전에 재보기</b><span>출발 시각에 따른 버려질 양</span></a>
       <a href="#evaluation" class="lt"><b>평가와 근거</b><span>정확도 · 시뮬레이션 · 출처</span></a>
@@ -405,6 +406,27 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
 .edf{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:820px){.edf{grid-template-columns:minmax(0,1fr)}}
 .edf pre{background:var(--bg);border-radius:14px;padding:16px;font-size:14px;line-height:1.7;margin:0;white-space:pre-wrap}
 </style>
+<div class="page" data-page="ask">
+<section class="chat" aria-label="AI에게 묻기">
+  <div class="wrap chat-in">
+    <header class="ch-head">
+      <div><h1>냉장고에게 묻기</h1><p>숫자와 날짜는 장부가 먼저 답하고 AI는 그 위에서만 말을 보탭니다.</p></div>
+      <div class="ai-sw" id="ai-sw">
+        <button type="button" id="ai-on" class="ai-btn"><span class="ai-dot" aria-hidden="true"></span><span id="ai-lbl">열린 AI 켜기</span></button>
+        <p class="ai-sub" id="ai-sub">오픈소스 모델 Qwen3 0.6B를 이 기기 안에서 돌립니다. 처음 한 번 약 0.5GB를 받고 질문은 밖으로 나가지 않습니다.</p>
+        <div class="ai-bar" id="ai-bar" hidden><i id="ai-fill"></i></div>
+      </div>
+    </header>
+    <div class="thread" id="thread" aria-live="polite">
+      <div class="msg bot hello"><p>지금 냉장고에 든 재료와 일정을 알고 있어요. 무엇이든 물어보세요.</p></div>
+    </div>
+    <div class="sugg" id="sugg">
+      <button type="button">오늘 저녁 뭐 해 먹지?</button><button type="button">두부 언제까지 먹어야 해?</button><button type="button">외박 가기 전에 뭐부터 먹을까?</button><button type="button">닭가슴살 어떻게 보관해?</button><button type="button">우유 반 남았어</button>
+    </div>
+    <form class="composer" id="composer" autocomplete="off"><label class="sr" for="cq">질문</label><input id="cq" maxlength="200" placeholder="냉장고에 대해 물어보세요"><button class="send" id="csend" aria-label="보내기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+  </div>
+</section>
+</div>
 <div class="page" data-page="photo">
 <header class="phead photo" style="--ph:url('https://images.unsplash.com/photo-1752766074879-62b66c5f3477?auto=format&fit=crop&w=2000&q=72')"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>사진으로 기한</span></nav>
   <h1>유통기한이 지나도 먹을 수 있는 날이 남아 있습니다</h1>
@@ -1343,7 +1365,51 @@ $('st-prev').addEventListener('click',()=>{if(SV>-1){SV--;SVfollow=false;storyPa
 $('st-next').addEventListener('click',()=>{if(SV<S.traces.length-1){SV++;SVfollow=SV>=S.traces.length-1;storyPaint();return}
   const nxt=S.events.find(e=>!S.processed.includes(e.id));if(nxt){SVfollow=true;act(()=>api('/api/run/'+nxt.id,{}))}});
 $('st-more').addEventListener('click',()=>{const d=$('detail'),open=d.hidden;d.hidden=!open;$('st-more').setAttribute('aria-expanded',open);$('st-more').textContent=open?'접기':'자세히';if(open)d.scrollIntoView({behavior:reduce?'auto':'smooth'})});
-const PAGES={home:'남김없이',planner:'미리 재보기',live:'실시간 데모',photo:'사진으로 기한',method:'작동 원리',evaluation:'평가',evidence:'근거',records:'실행 기록'};
+
+/* ---------- AI에게 묻기 : 장부 답 + 이 기기 안의 열린 AI ---------- */
+const OPEN={model:'onnx-community/Qwen3-0.6B-ONNX',lib:'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2',gen:null,TS:null,busy:false,hist:[]};
+window.OPEN=OPEN;const KNOWN=(window.CATALOG_VIEW||[]).map(r=>r[0]);
+function dLeft(day){return Math.round((Date.parse(day.slice(0,10))-Date.parse(S.clock.slice(0,10)))/864e5)}
+function factSheet(){const live=S.fridge.filter(i=>i.left>0),w=Object.fromEntries((S.risk.waste||[]).map(x=>[x.name,x.grams]));
+  const rows=live.map(i=>`- ${i.name}: ${i.status==='frozen'?'냉동 보관 중':`${i.left}끼 분량 남음 · 기한 ${md(i.expiry)} (${dLeft(i.expiry)}일 남음)`}${w[i.name]?` · 지금 일정이면 ${w[i.name]}g 버려질 예정`:''}`);
+  const cal=(S.calendar||[]).filter(c=>c.end>S.clock).map(c=>`- ${c.title}: ${md(c.start)} ${hm(c.start)} ~ ${md(c.end)} ${hm(c.end)}${c.status==='tentative'?' (미정)':''}`);
+  return `지금: ${md(S.clock)} ${hm(S.clock)}\n[냉장고 장부]\n${rows.join('\n')||'- 비어 있음'}\n[집을 비우는 일정]\n${cal.join('\n')||'- 없음'}\n지금 일정 그대로면 버려질 양: ${S.risk.grams}g`}
+const SYS='너는 냉장고 비서 \'남김없이\'다. 아래 장부와 일정만 근거로 한국어 존댓말로 세 문장 이내로 짧게 답한다. 장부에 없는 재료를 있다고 말하지 않는다. 날짜와 양은 장부 그대로 쓴다. 기한이 가까운 재료를 먼저 권한다. 모르는 것은 모른다고 한다.';
+async function openAI(){const sw=$('ai-sw');if(OPEN.gen||sw.classList.contains('loading'))return;
+  const gpu=!!navigator.gpu;sw.className='ai-sw loading';$('ai-lbl').textContent='열린 AI 받는 중';$('ai-bar').hidden=false;
+  $('ai-sub').textContent=gpu?'그래픽 가속으로 돌립니다. 처음 한 번만 받고 다음부터는 바로 켜집니다.':'이 브라우저는 그래픽 가속이 없어 느릴 수 있습니다. 크롬 최신판을 권합니다.';
+  const files={};
+  try{const T=await import(OPEN.lib);OPEN.TS=T.TextStreamer;
+    OPEN.gen=await T.pipeline('text-generation',OPEN.model,{dtype:gpu?'q4f16':'q4',device:gpu?'webgpu':'wasm',progress_callback:x=>{if(x.status==='progress'&&x.total){files[x.file]=[x.loaded,x.total];const v=Object.values(files),a=v.reduce((s,f)=>s+f[0],0),b=v.reduce((s,f)=>s+f[1],0);$('ai-fill').style.width=(100*a/b).toFixed(1)+'%';$('ai-lbl').textContent=`열린 AI 받는 중 ${Math.round(100*a/b)}%`}}});
+    sw.className='ai-sw ready';$('ai-lbl').textContent='열린 AI 켜짐';$('ai-bar').hidden=true;$('ai-sub').textContent='Qwen3 0.6B · 이 기기 안에서 실행 중. 답에 나온 재료는 장부와 다시 대조합니다.'}
+  catch(e){console.error(e);sw.className='ai-sw';$('ai-lbl').textContent='다시 켜기';$('ai-bar').hidden=true;$('ai-sub').textContent='모델을 받지 못했습니다. 와이파이에서 다시 눌러 주세요.'}}
+$('ai-on').addEventListener('click',openAI);
+function bubble(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('thread').appendChild(d);$('thread').scrollTop=1e9;return d}
+function groundCheck(text){const live=new Set(S.fridge.filter(i=>i.left>0).map(i=>i.name)),fs=factSheet();
+  const said=KNOWN.filter(n=>text.includes(n)),miss=said.filter(n=>!live.has(n));
+  const dates=[...new Set((text.match(/\d{1,2}\s*[\/월]\s*\d{1,2}일?/g)||[]).map(d=>d.replace(/\s/g,'').replace('월','/').replace('일','')))],badD=dates.filter(d=>!fs.includes(d));
+  const bad=[...miss.map(n=>`장부에 없는 재료 ${n}`),...badD.map(d=>`장부에 없는 날짜 ${d}`)];
+  if(bad.length)return `<p class="gchk g-no">장부와 다른 말이 있어요: ${esc(bad.join(' · '))}. 이 부분은 믿지 마세요.</p>`;
+  return said.length||dates.length?`<p class="gchk g-ok">말한 재료와 날짜가 모두 장부와 맞아요</p>`:''}
+async function askChat(q){q=q.trim();if(!q||OPEN.busy)return;OPEN.busy=true;$('csend').disabled=true;$('cq').value='';
+  bubble('me',esc(q));const b=bubble('bot','');let res;
+  try{res=await api('/api/ask',{q});render(res.state)}catch(e){b.innerHTML=`<p>${esc(e.message)}</p>`;OPEN.busy=false;$('csend').disabled=false;return}
+  const t=res.trace,upd=(t.stages||[]).some(x=>x.result==='건너뜀'||x.result==='장부 반영'),grounded=t.action!=='hold'||upd;
+  if(grounded&&t.answer&&t.answer.text)b.innerHTML=`<div class="ledger"><small>${upd&&t.action!=='hold'?'장부를 고쳤어요':'장부 확인'}</small><p>${esc(t.answer.text)}</p>${(t.answer.cites||[]).length?`<div class="cites">${t.answer.cites.map(c=>`<span>${esc(c.item)}</span>`).join('')}</div>`:''}</div>`;
+  if(upd||!OPEN.gen){if(!upd&&!OPEN.gen)b.insertAdjacentHTML('beforeend',grounded?`<p class="nudge">더 자유롭게 묻고 싶다면<button type="button" data-aion>열린 AI 켜기</button></p>`:`<div class="ledger"><small>장부 밖 질문</small><p>장부의 재료와 기한으로는 답할 수 없는 질문이에요. 열린 AI를 켜면 냉장고를 알고 있는 채로 자유롭게 답해요.</p><p class="nudge" style="margin-top:6px"><button type="button" data-aion style="margin-left:0">열린 AI 켜기</button></p></div>`);
+    OPEN.busy=false;$('csend').disabled=false;$('thread').scrollTop=1e9;return}
+  b.insertAdjacentHTML('beforeend','<div class="aiw"><small>열린 AI</small><p class="typing"></p></div>');const out=b.querySelector('.aiw p');let raw='';
+  const msgs=[{role:'system',content:SYS+'\n\n'+factSheet()},...OPEN.hist.slice(-4),{role:'user',content:q+' /no_think'}];
+  try{const st=new OPEN.TS(OPEN.gen.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:x=>{raw+=x;out.textContent=raw.replace(/<think>[\s\S]*?(<\/think>|$)/g,'').trim();$('thread').scrollTop=1e9}});
+    await OPEN.gen(msgs,{max_new_tokens:200,do_sample:false,repetition_penalty:1.1,streamer:st})}
+  catch(e){console.error(e);raw=raw||'답을 만들지 못했어요.'}
+  const ans=raw.replace(/<think>[\s\S]*?(<\/think>|$)/g,'').trim();out.textContent=ans;out.classList.remove('typing');
+  out.insertAdjacentHTML('afterend',groundCheck(ans));OPEN.hist.push({role:'user',content:q},{role:'assistant',content:ans});
+  OPEN.busy=false;$('csend').disabled=false;$('thread').scrollTop=1e9}
+$('composer').addEventListener('submit',e=>{e.preventDefault();askChat($('cq').value)});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)askChat(b.textContent)});
+$('thread').addEventListener('click',e=>{if(e.target.closest('[data-aion]'))openAI()});
+const PAGES={home:'남김없이',planner:'미리 재보기',live:'실시간 데모',photo:'사진으로 기한',ask:'AI에게 묻기',method:'작동 원리',evaluation:'평가',evidence:'근거',records:'실행 기록'};
 const door=$('door');
 const NUM={planner:'I',live:'II',method:'III',evaluation:'IV',evidence:'V',records:'VI'};
 function sweep(){const v=$('veil');if(!v||reduce)return;v.classList.remove('go');void v.offsetWidth;v.classList.add('go')}
@@ -1467,13 +1533,13 @@ body.home .page[data-page="home"]>:not(.cover){display:none}
 body.home .foot{display:none}
 body.home .cover{min-height:100svh;height:100svh}
 .cover-in{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding-top:96px}
-.launch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.launch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
 .lt{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;background:#ffffff1f;border:1px solid #ffffff4d;color:#fff;text-decoration:none;backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);transition:background .2s,transform .2s}
 .lt:hover{background:#ffffff33;transform:translateY(-2px)}
 .lt b{font-size:17px;font-weight:600;letter-spacing:-.02em}.lt span{font-size:12.5px;color:#ffffffc7;line-height:1.4}
 .lt.main{background:#fff;color:#1f1c19;border-color:#fff}.lt.main span{color:#6f6a63}
 .cover-note{margin-top:16px}
-@media(max-width:760px){.launch{grid-template-columns:1fr 1fr}.lt{padding:14px}.lt b{font-size:15.5px}.cstats{margin-bottom:20px}.cstats dd{font-size:26px}.cstats dt{font-size:11px}.cover h1{font-size:clamp(38px,11vw,54px)}.cover-lead{font-size:14.5px;margin-top:12px}}
+@media(max-width:760px){.launch{grid-template-columns:1fr 1fr}.lt.main{grid-column:span 2}.lt{padding:14px}.lt b{font-size:15.5px}.cstats{margin-bottom:20px}.cstats dd{font-size:26px}.cstats dt{font-size:11px}.cover h1{font-size:clamp(38px,11vw,54px)}.cover-lead{font-size:14.5px;margin-top:12px}}
 @media(max-height:720px) and (max-width:760px){.cstats{display:none}}
 .page.on{animation:appin .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes appin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
@@ -1501,6 +1567,49 @@ body.home .page.on{animation:fadein .5s ease}@keyframes fadein{from{opacity:0}to
 .st-bar button{min-height:56px;border-radius:99px;font-size:16px;font-weight:600}
 .st-bar .go{background:#1f1c19;color:#fbfaf7;border-color:#1f1c19}
 .detail{border-top:1px solid #e0dad1}
+/* AI에게 묻기 */
+.chat{height:calc(100svh - 64px);display:flex;background:linear-gradient(180deg,#f4f1ec,#efeae2)}
+.chat-in{height:100%;min-height:0;display:flex;flex-direction:column;width:100%;max-width:780px;padding-top:22px;padding-bottom:16px}
+.ch-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ch-head h1{font-family:"Noto Serif KR Variable","Noto Serif KR",serif;font-weight:300;font-variation-settings:"wght" 300;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.04em;line-height:1.15}
+.ch-head>div>p{color:var(--mute);font-size:14px;margin-top:6px;max-width:26em}
+.ai-sw{max-width:300px;flex:none}
+.ai-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:99px;background:var(--ink);color:#fbfaf7;border:0;font-weight:600;font-size:14px;transition:transform .15s}
+.ai-btn:active{transform:scale(.97)}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#8a8279;box-shadow:0 0 0 3px #ffffff1a}
+.ai-sw.loading .ai-dot{background:#e0b85a;animation:pulse 1.2s infinite}.ai-sw.ready .ai-dot{background:#5fc495;box-shadow:0 0 0 3px #5fc49533}
+.ai-sw.ready .ai-btn{background:#fbfaf7;color:var(--ink);border:1px solid var(--line)}
+@keyframes pulse{50%{opacity:.35}}
+.ai-sub{font-size:12px;color:var(--mute);line-height:1.5;margin-top:8px}
+.ai-bar{height:2px;background:#1f1c1914;border-radius:2px;margin-top:8px;overflow:hidden}.ai-bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.thread{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 2px 12px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg{max-width:min(560px,88%);animation:cardin .35s cubic-bezier(.2,.8,.2,1)}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fbfaf7;padding:12px 18px;border-radius:22px 22px 6px 22px;font-size:15px}
+.msg.bot{align-self:flex-start}
+.msg.bot>p{font-size:15.5px;line-height:1.75}
+.ledger{background:var(--paper);border:1px solid #e6e0d7;border-radius:20px;padding:16px 18px;box-shadow:0 20px 40px -34px #1f1c1966}
+.ledger small,.aiw small{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.ledger p{font-size:15px;line-height:1.7}
+.cites{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cites span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--paper2);color:#4a453f}
+.aiw{margin-top:10px;padding:4px 2px 0 16px;border-left:2px solid var(--ink)}
+.aiw p:not(.gchk){font-family:"Noto Serif KR Variable","Noto Serif KR",serif;font-variation-settings:"wght" 380;font-size:16px;line-height:1.85;letter-spacing:-.01em;white-space:pre-wrap}
+.aiw p.typing::after{content:"";display:inline-block;width:7px;height:1.1em;margin-left:2px;vertical-align:-3px;background:var(--ink);animation:pulse .9s infinite}
+.aiw p.gchk{font-family:"Pretendard Variable",Pretendard,sans-serif;font-variation-settings:normal;white-space:normal;letter-spacing:0}.gchk{font-size:12.5px;margin-top:8px;line-height:1.6}.gchk.g-ok{color:var(--leaf)}.gchk.g-no{color:var(--tomato)}
+.nudge{font-size:13px;color:var(--mute);margin-top:10px}.nudge button{min-height:32px;padding:0 12px;border-radius:99px;font-size:12.5px;margin-left:6px}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}.sugg::-webkit-scrollbar{display:none}
+.sugg button{flex:none;min-height:38px;padding:0 16px;border-radius:99px;background:#fbfaf7;border:1px solid var(--line);font-size:13.5px;color:#3a3631;transition:background .2s}
+.sugg button:hover{background:#fff}
+.composer{display:flex;gap:8px;align-items:center;padding:6px 6px 6px 20px;border-radius:99px;background:#fff;border:1px solid #ddd6cc;box-shadow:0 18px 40px -28px #1f1c1959}
+.composer:focus-within{border-color:var(--ink)}
+.composer input{flex:1;border:0;background:none;font-size:16px;min-height:44px;outline:none;padding:0}
+.send{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fbfaf7;border:0;display:grid;place-items:center;padding:0;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.ch-head{flex-direction:column;gap:12px}.ai-sw{max-width:none;width:100%}.ch-head>div>p{display:none}.ai-sub{display:none}.ai-sw.loading .ai-sub,.ai-sw.ready .ai-sub{display:block}}
+/* 다듬기 */
+::selection{background:#1f1c19;color:#fbfaf7}
+button{transition:transform .12s,background .2s,border-color .2s}button:active:not(:disabled){transform:scale(.98)}
+.cstats dd,.kpi dd,.n{font-variant-numeric:tabular-nums lining-nums}
+
 
 /* 사진 중심 마감: 따뜻한 무채색 · 사진 위 큰 글씨 · 알약 버튼 */
 html{background:#f4f1ec}
