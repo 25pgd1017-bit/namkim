@@ -181,3 +181,7 @@ http://localhost:8000 을 열고 다음 사건 보내기를 누르거나 직접 
 - 식품의약품안전처. 소비기한 표시제 Q&A. https://www.korea.kr/news/healthView.do?newsId=148911057
 - Lu Y. 외. Proactive Agent: Shifting LLM Agents from Reactive Responses to Active Assistance. ICLR 2025. https://arxiv.org/abs/2410.12361
 - LangChain Deep Agents. https://github.com/langchain-ai/deepagents
+
+## 사진 출처
+
+홈페이지 사진은 모두 Unsplash 라이선스로 자유롭게 쓸 수 있는 사진입니다. Onur Burak Akın · Douglas Fehr · Deliberate Directions · Lumin Osity · Gareth Hubbard.
