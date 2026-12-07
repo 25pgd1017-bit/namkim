@@ -1,0 +1,82 @@
+{
+ "n": 300,
+ "summary": [
+  {
+   "key": "none",
+   "name": "비서 없음",
+   "waste_g": 554,
+   "waste_sd": 583,
+   "reduction": 0.0,
+   "frozen_g": 0,
+   "shared_g": 0,
+   "alerts": 0,
+   "plan_kept": null,
+   "zero_waste_share": 0.22
+  },
+  {
+   "key": "expiry",
+   "name": "소비기한 알림",
+   "waste_g": 372,
+   "waste_sd": 534,
+   "reduction": 0.328,
+   "frozen_g": 0,
+   "shared_g": 0,
+   "alerts": 7.55,
+   "plan_kept": null,
+   "zero_waste_share": 0.427
+  },
+  {
+   "key": "namkim",
+   "name": "남김없이 · 모두 승인",
+   "waste_g": 53,
+   "waste_sd": 146,
+   "reduction": 0.904,
+   "frozen_g": 385,
+   "shared_g": 131,
+   "alerts": 0.92,
+   "plan_kept": 0.863,
+   "zero_waste_share": 0.833
+  },
+  {
+   "key": "namkim70",
+   "name": "남김없이 · 70% 승인",
+   "waste_g": 136,
+   "waste_sd": 319,
+   "reduction": 0.754,
+   "frozen_g": 315,
+   "shared_g": 116,
+   "alerts": 1.02,
+   "plan_kept": 0.856,
+   "zero_waste_share": 0.723
+  }
+ ],
+ "habits": [
+  {
+   "key": "random",
+   "name": "아무거나 고르는 사람",
+   "none_g": 554,
+   "namkim_g": 53,
+   "reduction": 0.904
+  },
+  {
+   "key": "favorite",
+   "name": "좋아하는 것부터 먹는 사람",
+   "none_g": 610,
+   "namkim_g": 58,
+   "reduction": 0.905
+  },
+  {
+   "key": "careful",
+   "name": "기한 이른 것부터 먹는 꼼꼼한 사람",
+   "none_g": 239,
+   "namkim_g": 5,
+   "reduction": 0.98
+  }
+ ],
+ "assumptions": [
+  "장보기 6~10가지 · 소비기한 10일 이하 재료 · 기한은 재료별 기본값에서 -1~+2일",
+  "외박 0~2번 1~3박 · 외식 0~2번 · 일정은 출발 6~48시간 전에 생김",
+  "아침과 저녁 집밥 · 한 끼에 재료 3가지 · 계획 밖 끼니는 남은 재료 중 무작위로 고름",
+  "냉동과 나눔은 버림에서 빼고 따로 셈 · 사람의 습관과 승인률은 가정값"
+ ]
+}

@@ -1,0 +1,70 @@
+[
+ {
+  "type": "mail",
+  "at": "2026-12-07T18:20",
+  "sender": "초록마켓 <noreply@example.org>",
+  "subject": "[초록마켓] 주문하신 상품이 배송되었습니다",
+  "body": "주문번호 GM-9001\n[국산] 유기농 시금치(200g) 2봉 5,800원\n무항생제 계란 10구 1 6,500원\n목장 흰우유 900ml 1 2,900원\n결제 금액 15,200원",
+  "source": "real",
+  "note": "실제 메일",
+  "id": "r1"
+ },
+ {
+  "type": "mail",
+  "at": "2026-12-07T20:10",
+  "sender": "GS25 <receipt@example.org>",
+  "subject": "[GS25] 모바일 영수증",
+  "body": "영수증번호 GS-1207-9\n그릭요거트 1개 1,800원 (~12/12까지)\n바나나 1송이 2,980원\n봉투 100원\n결제 4,880원\n",
+  "source": "real",
+  "note": "실제 메일",
+  "id": "r2"
+ },
+ {
+  "type": "calendar",
+  "at": "2026-12-07T21:30",
+  "op": "add",
+  "source": "real",
+  "note": "실제 캘린더",
+  "event": {
+   "id": "ics-mt-2026@example.org",
+   "title": "학과 MT",
+   "kind": "away",
+   "status": "confirmed",
+   "start": "2026-12-08T17:00",
+   "end": "2026-12-11T18:00"
+  },
+  "id": "r3"
+ },
+ {
+  "type": "calendar",
+  "at": "2026-12-08T12:10",
+  "op": "add",
+  "source": "real",
+  "note": "실제 캘린더",
+  "event": {
+   "id": "ics-bday@example.org",
+   "title": "친구 생일 저녁",
+   "kind": "meal_out",
+   "status": "confirmed",
+   "start": "2026-12-12T18:30",
+   "end": "2026-12-12T21:00"
+  },
+  "id": "r4"
+ },
+ {
+  "type": "calendar",
+  "at": "2026-12-19T00:00",
+  "op": "add",
+  "source": "real",
+  "note": "실제 캘린더",
+  "event": {
+   "id": "ics-trip@example.org",
+   "title": "가족 여행",
+   "kind": "away",
+   "status": "tentative",
+   "start": "2026-12-19T00:00",
+   "end": "2026-12-21T00:00"
+  },
+  "id": "r5"
+ }
+]

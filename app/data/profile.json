@@ -1,0 +1,33 @@
+{
+ "name": "민지",
+ "note": "시연용 가상 인물. 혼자 사는 대학생으로 점심은 학교에서 먹는다.",
+ "slots": [
+  {
+   "label": "아침",
+   "time": "07:30"
+  },
+  {
+   "label": "저녁",
+   "time": "19:00"
+  }
+ ],
+ "per_meal": 3,
+ "share_to": "같은 층 친구 서연",
+ "fridge": [
+  {
+   "name": "대파",
+   "qty": "1단",
+   "bought": "2026-12-03"
+  },
+  {
+   "name": "양파",
+   "qty": "3개",
+   "bought": "2026-12-01"
+  }
+ ],
+ "calendar": [],
+ "breakfast": true,
+ "share": true,
+ "min_alert_g": 100,
+ "auto_eat": true
+}

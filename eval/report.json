@@ -1,0 +1,161 @@
+{
+ "n_cases": 53,
+ "n_event_cases": 45,
+ "n_questions": 8,
+ "agent": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "no_intervention_on_dup_resolved": 1.0,
+  "false_alarms": 0,
+  "missed": 0
+ },
+ "알림형": {
+  "precision": 0.548,
+  "recall": 1.0,
+  "f1": 0.708,
+  "accuracy": 0.578,
+  "no_intervention_on_dup_resolved": 0.375,
+  "false_alarms": 19,
+  "missed": 0
+ },
+ "소비기한형": {
+  "precision": 1.0,
+  "recall": 0.043,
+  "f1": 0.083,
+  "accuracy": 0.467,
+  "no_intervention_on_dup_resolved": 1.0,
+  "false_alarms": 0,
+  "missed": 22
+ },
+ "question_accuracy": 1.0,
+ "llm_call_rate": 0.528,
+ "greedy_vs_optimal": {
+  "mean_gap_g": 0.0,
+  "max_gap_g": 0,
+  "equal_rate": 1.0
+ },
+ "by_category": {
+  "개인화": {
+   "n": 5,
+   "agent": 1.0,
+   "알림형": 0.8,
+   "소비기한형": 0.2
+  },
+  "무관": {
+   "n": 4,
+   "agent": 1.0,
+   "알림형": 0.0,
+   "소비기한형": 1.0
+  },
+  "미정 일정": {
+   "n": 3,
+   "agent": 1.0,
+   "알림형": 0.0,
+   "소비기한형": 0.333
+  },
+  "중복": {
+   "n": 5,
+   "agent": 1.0,
+   "알림형": 0.0,
+   "소비기한형": 1.0
+  },
+  "중요한 변화 · 외박": {
+   "n": 18,
+   "agent": 1.0,
+   "알림형": 1.0,
+   "소비기한형": 0.0
+  },
+  "중요한 변화 · 외식": {
+   "n": 5,
+   "agent": 1.0,
+   "알림형": 0.0,
+   "소비기한형": 1.0
+  },
+  "중요한 변화 · 장보기": {
+   "n": 2,
+   "agent": 1.0,
+   "알림형": 0.5,
+   "소비기한형": 1.0
+  },
+  "질문": {
+   "n": 8,
+   "agent": 1.0,
+   "알림형": 0.5,
+   "소비기한형": 0.5
+  },
+  "해결": {
+   "n": 3,
+   "agent": 1.0,
+   "알림형": 1.0,
+   "소비기한형": 1.0
+  }
+ },
+ "errors": [],
+ "v1_greedy": {
+  "agent": {
+   "precision": 0.821,
+   "recall": 1.0,
+   "f1": 0.902,
+   "accuracy": 0.889,
+   "no_intervention_on_dup_resolved": 1.0,
+   "false_alarms": 5,
+   "missed": 0
+  },
+  "question_accuracy": 1.0,
+  "llm_call_rate": 0.623,
+  "greedy_vs_optimal": {
+   "mean_gap_g": 125.8,
+   "max_gap_g": 400,
+   "equal_rate": 0.378
+  }
+ },
+ "v1_errors": [
+  {
+   "id": "c19",
+   "category": "중요한 변화 · 외식",
+   "desc": "1일 뒤 저녁 외식",
+   "label": "quiet",
+   "agent": "speak",
+   "why": "최적 배정 폐기 0g · 기준 100g",
+   "reason": "예상 폐기 250g을 0g으로 줄이는 계획 승인 요청"
+  },
+  {
+   "id": "c20",
+   "category": "중요한 변화 · 외식",
+   "desc": "2일 뒤 저녁 외식",
+   "label": "quiet",
+   "agent": "speak",
+   "why": "최적 배정 폐기 0g · 기준 100g",
+   "reason": "예상 폐기 250g을 0g으로 줄이는 계획 승인 요청"
+  },
+  {
+   "id": "c21",
+   "category": "중요한 변화 · 외식",
+   "desc": "3일 뒤 저녁 외식",
+   "label": "quiet",
+   "agent": "speak",
+   "why": "최적 배정 폐기 0g · 기준 100g",
+   "reason": "예상 폐기 250g을 0g으로 줄이는 계획 승인 요청"
+  },
+  {
+   "id": "c22",
+   "category": "중요한 변화 · 외식",
+   "desc": "4일 뒤 저녁 외식",
+   "label": "quiet",
+   "agent": "speak",
+   "why": "최적 배정 폐기 0g · 기준 100g",
+   "reason": "예상 폐기 100g을 0g으로 줄이는 계획 승인 요청"
+  },
+  {
+   "id": "c23",
+   "category": "중요한 변화 · 외식",
+   "desc": "5일 뒤 저녁 외식",
+   "label": "quiet",
+   "agent": "speak",
+   "why": "최적 배정 폐기 0g · 기준 100g",
+   "reason": "예상 폐기 100g을 0g으로 줄이는 계획 승인 요청"
+  }
+ ]
+}

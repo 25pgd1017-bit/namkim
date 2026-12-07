@@ -1,0 +1,906 @@
+{
+ "note": "portions는 한 사람이 한 끼에 한 번 먹는 양으로 나눈 횟수. shelf_days는 영수증에 소비기한이 없을 때 쓰는 추정 기본값이며 사용자가 고칠 수 있다. factor는 Poore & Nemecek (2018) 식품별 kg당 온실가스 배출량 kgCO2eq/kg (Our World in Data 정리값).",
+ "factors": {
+  "Tofu": 3.16,
+  "Milk": 3.15,
+  "Eggs": 4.67,
+  "Poultry Meat": 9.87,
+  "Pig Meat": 12.31,
+  "Cheese": 23.88,
+  "Tomatoes": 2.09,
+  "Other Vegetables": 0.53,
+  "Brassicas": 0.51,
+  "Onions & Leeks": 0.5,
+  "Potatoes": 0.46,
+  "Root Vegetables": 0.43,
+  "Berries & Grapes": 1.53,
+  "Bananas": 0.86,
+  "Other Fruit": 1.05,
+  "Wheat & Rye": 1.57,
+  "Rice": 4.45,
+  "Fish (farmed)": 13.63,
+  "Yogurt (Clune 2017)": 1.31,
+  "Mackerel (Clune 2017)": 1.8,
+  "Beef (beef herd)": 99.48,
+  "Prawns (farmed)": 26.87,
+  "Soy milk": 0.98,
+  "Apples": 0.43,
+  "Citrus Fruit": 0.39
+ },
+ "items": [
+  {
+   "key": "두부",
+   "words": [
+    "두부"
+   ],
+   "kind": "단백질",
+   "portions": 2,
+   "grams": 300,
+   "shelf_days": 5,
+   "freeze": true,
+   "freeze_note": "식감이 단단해지니 찌개용으로",
+   "factor": "Tofu"
+  },
+  {
+   "key": "우유",
+   "words": [
+    "우유"
+   ],
+   "kind": "유제품",
+   "portions": 4,
+   "grams": 1000,
+   "shelf_days": 7,
+   "freeze": false,
+   "factor": "Milk"
+  },
+  {
+   "key": "요거트",
+   "words": [
+    "요거트",
+    "요구르트",
+    "발효유"
+   ],
+   "kind": "유제품",
+   "portions": 4,
+   "grams": 400,
+   "shelf_days": 10,
+   "freeze": false,
+   "factor": "Yogurt (Clune 2017)",
+   "factor_note": "Clune 외 2017 메타분석 요거트 중앙값 · LCA 7편"
+  },
+  {
+   "key": "치즈",
+   "words": [
+    "치즈"
+   ],
+   "kind": "유제품",
+   "portions": 6,
+   "grams": 200,
+   "shelf_days": 20,
+   "freeze": false,
+   "factor": "Cheese"
+  },
+  {
+   "key": "달걀",
+   "words": [
+    "달걀",
+    "계란"
+   ],
+   "kind": "단백질",
+   "portions": 5,
+   "grams": 600,
+   "shelf_days": 21,
+   "freeze": false,
+   "factor": "Eggs"
+  },
+  {
+   "key": "닭가슴살",
+   "words": [
+    "닭가슴살",
+    "닭고기",
+    "닭"
+   ],
+   "kind": "단백질",
+   "portions": 3,
+   "grams": 400,
+   "shelf_days": 2,
+   "freeze": true,
+   "freeze_note": "한 끼 분량씩 나눠 냉동",
+   "factor": "Poultry Meat"
+  },
+  {
+   "key": "돼지고기",
+   "words": [
+    "돼지고기",
+    "삼겹살",
+    "목살",
+    "앞다리"
+   ],
+   "kind": "단백질",
+   "portions": 3,
+   "grams": 400,
+   "shelf_days": 3,
+   "freeze": true,
+   "freeze_note": "한 끼 분량씩 나눠 냉동",
+   "factor": "Pig Meat"
+  },
+  {
+   "key": "고등어",
+   "words": [
+    "고등어",
+    "생선"
+   ],
+   "kind": "단백질",
+   "portions": 2,
+   "grams": 300,
+   "shelf_days": 2,
+   "freeze": true,
+   "freeze_note": "손질 후 냉동",
+   "factor": "Mackerel (Clune 2017)",
+   "factor_note": "Clune 외 2017 메타분석 고등어 중앙값 · LCA 9편 · 예전 양식 어류 13.63은 과대"
+  },
+  {
+   "key": "시금치",
+   "words": [
+    "시금치"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 300,
+   "shelf_days": 3,
+   "freeze": true,
+   "freeze_note": "살짝 데쳐 물기를 짜고 냉동",
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "콩나물",
+   "words": [
+    "콩나물",
+    "숙주"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 300,
+   "shelf_days": 3,
+   "freeze": false,
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "애호박",
+   "words": [
+    "애호박",
+    "호박"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 300,
+   "shelf_days": 5,
+   "freeze": false,
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "양배추",
+   "words": [
+    "양배추"
+   ],
+   "kind": "채소",
+   "portions": 4,
+   "grams": 800,
+   "shelf_days": 14,
+   "freeze": false,
+   "factor": "Brassicas"
+  },
+  {
+   "key": "브로콜리",
+   "words": [
+    "브로콜리"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 400,
+   "shelf_days": 5,
+   "freeze": true,
+   "freeze_note": "송이로 잘라 데쳐 냉동",
+   "factor": "Brassicas"
+  },
+  {
+   "key": "대파",
+   "words": [
+    "대파",
+    "쪽파"
+   ],
+   "kind": "채소",
+   "portions": 4,
+   "grams": 500,
+   "shelf_days": 10,
+   "freeze": true,
+   "freeze_note": "송송 썰어 냉동",
+   "factor": "Onions & Leeks"
+  },
+  {
+   "key": "양파",
+   "words": [
+    "양파"
+   ],
+   "kind": "채소",
+   "portions": 4,
+   "grams": 600,
+   "shelf_days": 30,
+   "freeze": false,
+   "factor": "Onions & Leeks"
+  },
+  {
+   "key": "감자",
+   "words": [
+    "감자"
+   ],
+   "kind": "채소",
+   "portions": 3,
+   "grams": 600,
+   "shelf_days": 21,
+   "freeze": false,
+   "factor": "Potatoes"
+  },
+  {
+   "key": "당근",
+   "words": [
+    "당근"
+   ],
+   "kind": "채소",
+   "portions": 3,
+   "grams": 400,
+   "shelf_days": 14,
+   "freeze": false,
+   "factor": "Root Vegetables"
+  },
+  {
+   "key": "토마토",
+   "words": [
+    "토마토"
+   ],
+   "kind": "과일",
+   "portions": 3,
+   "grams": 500,
+   "shelf_days": 5,
+   "freeze": false,
+   "factor": "Tomatoes"
+  },
+  {
+   "key": "딸기",
+   "words": [
+    "딸기"
+   ],
+   "kind": "과일",
+   "portions": 3,
+   "grams": 500,
+   "shelf_days": 3,
+   "freeze": true,
+   "freeze_note": "꼭지를 떼고 냉동해 스무디로",
+   "factor": "Berries & Grapes"
+  },
+  {
+   "key": "바나나",
+   "words": [
+    "바나나"
+   ],
+   "kind": "과일",
+   "portions": 3,
+   "grams": 600,
+   "shelf_days": 5,
+   "freeze": true,
+   "freeze_note": "껍질을 벗겨 냉동",
+   "factor": "Bananas"
+  },
+  {
+   "key": "식빵",
+   "words": [
+    "식빵",
+    "빵"
+   ],
+   "kind": "곡물",
+   "portions": 4,
+   "grams": 400,
+   "shelf_days": 5,
+   "freeze": true,
+   "freeze_note": "두 장씩 나눠 냉동",
+   "factor": "Wheat & Rye",
+   "factor_note": "빵 항목이 있는 메타분석을 찾지 못해 밀 계수로 근사 · 제빵 공정 배출은 빠짐"
+  },
+  {
+   "key": "소고기",
+   "words": [
+    "소고기",
+    "한우",
+    "우둔",
+    "불고기",
+    "차돌"
+   ],
+   "kind": "단백질",
+   "portions": 3,
+   "grams": 300,
+   "shelf_days": 3,
+   "freeze": true,
+   "freeze_note": "한 번 먹을 만큼 나눠 냉동",
+   "factor": "Beef (beef herd)",
+   "factor_note": "세계 평균 육우 계수 · 국내 한우 계수 아님"
+  },
+  {
+   "key": "새우",
+   "words": [
+    "새우"
+   ],
+   "kind": "단백질",
+   "portions": 2,
+   "grams": 200,
+   "shelf_days": 2,
+   "freeze": true,
+   "freeze_note": "손질해 냉동",
+   "factor": "Prawns (farmed)"
+  },
+  {
+   "key": "연어",
+   "words": [
+    "연어"
+   ],
+   "kind": "단백질",
+   "portions": 2,
+   "grams": 200,
+   "shelf_days": 2,
+   "freeze": true,
+   "freeze_note": "한 토막씩 냉동",
+   "factor": "Fish (farmed)",
+   "factor_note": "양식 연어로 보고 양식 어류 계수"
+  },
+  {
+   "key": "햄",
+   "words": [
+    "햄",
+    "소시지",
+    "베이컨",
+    "비엔나"
+   ],
+   "kind": "단백질",
+   "portions": 3,
+   "grams": 300,
+   "shelf_days": 10,
+   "freeze": true,
+   "freeze_note": "한 번 쓸 만큼 냉동",
+   "factor": "Pig Meat",
+   "factor_note": "가공육을 돼지고기 계수로 근사"
+  },
+  {
+   "key": "어묵",
+   "words": [
+    "어묵",
+    "오뎅"
+   ],
+   "kind": "단백질",
+   "portions": 3,
+   "grams": 300,
+   "shelf_days": 7,
+   "freeze": true,
+   "freeze_note": "봉지째 냉동",
+   "factor": "Mackerel (Clune 2017)",
+   "factor_note": "생선 가공품을 고등어 계수로 근사"
+  },
+  {
+   "key": "순두부",
+   "words": [
+    "순두부"
+   ],
+   "kind": "단백질",
+   "portions": 2,
+   "grams": 350,
+   "shelf_days": 4,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Tofu"
+  },
+  {
+   "key": "두유",
+   "words": [
+    "두유"
+   ],
+   "kind": "유제품",
+   "portions": 2,
+   "grams": 400,
+   "shelf_days": 10,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Soy milk"
+  },
+  {
+   "key": "김치",
+   "words": [
+    "김치",
+    "깍두기",
+    "겉절이"
+   ],
+   "kind": "채소",
+   "portions": 6,
+   "grams": 500,
+   "shelf_days": 30,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Brassicas",
+   "factor_note": "발효 공정 배출은 빠짐"
+  },
+  {
+   "key": "배추",
+   "words": [
+    "배추",
+    "알배추"
+   ],
+   "kind": "채소",
+   "portions": 4,
+   "grams": 1000,
+   "shelf_days": 7,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Brassicas"
+  },
+  {
+   "key": "오이",
+   "words": [
+    "오이"
+   ],
+   "kind": "채소",
+   "portions": 3,
+   "grams": 300,
+   "shelf_days": 7,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "버섯",
+   "words": [
+    "버섯",
+    "팽이",
+    "새송이",
+    "표고",
+    "느타리",
+    "양송이"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 200,
+   "shelf_days": 5,
+   "freeze": true,
+   "freeze_note": "썰어서 냉동",
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "상추",
+   "words": [
+    "상추",
+    "깻잎",
+    "양상추",
+    "쌈채소",
+    "샐러드"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 150,
+   "shelf_days": 4,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "파프리카",
+   "words": [
+    "파프리카",
+    "피망"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 300,
+   "shelf_days": 7,
+   "freeze": true,
+   "freeze_note": "채 썰어 냉동",
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "부추",
+   "words": [
+    "부추"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 200,
+   "shelf_days": 4,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Onions & Leeks"
+  },
+  {
+   "key": "마늘",
+   "words": [
+    "마늘"
+   ],
+   "kind": "채소",
+   "portions": 6,
+   "grams": 200,
+   "shelf_days": 14,
+   "freeze": true,
+   "freeze_note": "다져서 냉동",
+   "factor": "Onions & Leeks"
+  },
+  {
+   "key": "가지",
+   "words": [
+    "가지"
+   ],
+   "kind": "채소",
+   "portions": 2,
+   "grams": 300,
+   "shelf_days": 5,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "고추",
+   "words": [
+    "풋고추",
+    "청양고추",
+    "홍고추",
+    "꽈리고추"
+   ],
+   "kind": "채소",
+   "portions": 4,
+   "grams": 100,
+   "shelf_days": 10,
+   "freeze": true,
+   "freeze_note": "썰어서 냉동",
+   "factor": "Other Vegetables"
+  },
+  {
+   "key": "사과",
+   "words": [
+    "사과"
+   ],
+   "kind": "과일",
+   "portions": 3,
+   "grams": 600,
+   "shelf_days": 21,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Apples"
+  },
+  {
+   "key": "귤",
+   "words": [
+    "귤",
+    "오렌지",
+    "한라봉",
+    "레몬"
+   ],
+   "kind": "과일",
+   "portions": 4,
+   "grams": 800,
+   "shelf_days": 10,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Citrus Fruit"
+  },
+  {
+   "key": "포도",
+   "words": [
+    "포도",
+    "샤인머스캣",
+    "블루베리"
+   ],
+   "kind": "과일",
+   "portions": 3,
+   "grams": 500,
+   "shelf_days": 5,
+   "freeze": true,
+   "freeze_note": "알만 떼어 냉동",
+   "factor": "Berries & Grapes"
+  },
+  {
+   "key": "키위",
+   "words": [
+    "키위"
+   ],
+   "kind": "과일",
+   "portions": 3,
+   "grams": 400,
+   "shelf_days": 7,
+   "freeze": false,
+   "freeze_note": "",
+   "factor": "Other Fruit"
+  },
+  {
+   "key": "떡",
+   "words": [
+    "가래떡",
+    "떡볶이떡",
+    "떡국떡",
+    "절편"
+   ],
+   "kind": "곡물",
+   "portions": 3,
+   "grams": 500,
+   "shelf_days": 3,
+   "freeze": true,
+   "freeze_note": "한 번 먹을 만큼 냉동",
+   "factor": "Rice",
+   "factor_note": "쌀 계수로 근사"
+  }
+ ],
+ "dishes": {
+  "mixed": [
+   [
+    [
+     "달걀",
+     "식빵"
+    ],
+    "달걀 토스트"
+   ],
+   [
+    [
+     "바나나",
+     "우유"
+    ],
+    "바나나 우유"
+   ],
+   [
+    [
+     "딸기",
+     "우유"
+    ],
+    "딸기 우유"
+   ],
+   [
+    [
+     "식빵"
+    ],
+    "토스트"
+   ]
+  ],
+  "main": [
+   [
+    [
+     "대파",
+     "콩나물"
+    ],
+    "콩나물 대파국"
+   ],
+   [
+    [
+     "두부",
+     "시금치"
+    ],
+    "두부 시금치 된장국"
+   ],
+   [
+    [
+     "두부",
+     "애호박"
+    ],
+    "애호박 두부찌개"
+   ],
+   [
+    [
+     "달걀",
+     "순두부"
+    ],
+    "순두부찌개"
+   ],
+   [
+    [
+     "김치",
+     "돼지고기"
+    ],
+    "김치찌개"
+   ],
+   [
+    [
+     "김치",
+     "두부"
+    ],
+    "두부김치"
+   ],
+   [
+    [
+     "대파",
+     "어묵"
+    ],
+    "어묵탕"
+   ],
+   [
+    [
+     "두부",
+     "배추"
+    ],
+    "배추 두부 된장국"
+   ],
+   [
+    [
+     "대파",
+     "소고기"
+    ],
+    "소고기 대파 볶음"
+   ],
+   [
+    [
+     "달걀",
+     "대파"
+    ],
+    "대파 달걀말이"
+   ],
+   [
+    [
+     "콩나물"
+    ],
+    "콩나물국"
+   ],
+   [
+    [
+     "애호박"
+    ],
+    "애호박전"
+   ],
+   [
+    [
+     "시금치"
+    ],
+    "시금치 나물"
+   ],
+   [
+    [
+     "달걀"
+    ],
+    "달걀말이"
+   ],
+   [
+    [
+     "두부"
+    ],
+    "두부 부침"
+   ],
+   [
+    [
+     "고등어"
+    ],
+    "고등어구이"
+   ],
+   [
+    [
+     "연어"
+    ],
+    "연어 구이"
+   ],
+   [
+    [
+     "새우"
+    ],
+    "새우 볶음"
+   ],
+   [
+    [
+     "햄"
+    ],
+    "햄 볶음"
+   ],
+   [
+    [
+     "어묵"
+    ],
+    "어묵 볶음"
+   ],
+   [
+    [
+     "순두부"
+    ],
+    "순두부찌개"
+   ],
+   [
+    [
+     "김치"
+    ],
+    "김치볶음"
+   ],
+   [
+    [
+     "버섯"
+    ],
+    "버섯 볶음"
+   ],
+   [
+    [
+     "오이"
+    ],
+    "오이무침"
+   ],
+   [
+    [
+     "상추"
+    ],
+    "쌈 채소"
+   ],
+   [
+    [
+     "배추"
+    ],
+    "배추 된장국"
+   ],
+   [
+    [
+     "감자"
+    ],
+    "감자조림"
+   ],
+   [
+    [
+     "브로콜리"
+    ],
+    "브로콜리 데침"
+   ]
+  ],
+  "side": [
+   [
+    [
+     "딸기",
+     "요거트"
+    ],
+    "딸기 요거트볼"
+   ],
+   [
+    [
+     "바나나",
+     "요거트"
+    ],
+    "바나나 요거트볼"
+   ],
+   [
+    [
+     "요거트",
+     "포도"
+    ],
+    "포도 요거트볼"
+   ],
+   [
+    [
+     "우유"
+    ],
+    "우유 한 잔"
+   ],
+   [
+    [
+     "두유"
+    ],
+    "두유 한 잔"
+   ],
+   [
+    [
+     "요거트"
+    ],
+    "요거트"
+   ],
+   [
+    [
+     "치즈"
+    ],
+    "치즈"
+   ]
+  ],
+  "way": {
+   "닭가슴살": "볶음",
+   "돼지고기": "볶음",
+   "소고기": "볶음",
+   "새우": "볶음",
+   "햄": "볶음",
+   "어묵": "볶음",
+   "두부": "조림",
+   "달걀": "스크램블",
+   "고등어": "구이",
+   "연어": "구이",
+   "순두부": "찌개"
+  }
+ },
+ "freeze_days": 30
+}
