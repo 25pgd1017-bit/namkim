@@ -575,3 +575,28 @@ def parse_update(q: str, state: dict) -> dict | None:
         else:
             amt = 1
     return {"op": op, "name": e["key"], "id": it["id"] if it else None, "amount": amt}
+
+
+def dates_view(names: list[str]) -> dict:
+    """사진이나 직접 고른 음식마다 평균 유통기한과 소비기한 참고값을 돌려준다. 근거가 없으면 앱 추정치라고 밝힌다."""
+    rows, seen = [], set()
+    for n in names:
+        e = match(n)
+        if not e or e["key"] in seen:
+            continue
+        seen.add(e["key"])
+        d = e.get("dates") or {}
+        src = CATALOG.get("date_sources", {}).get(d.get("src", ""), None)
+        row = {"name": e["key"], "kind": e["kind"], "type": d.get("type", ""), "use_by": d.get("use_by"), "consume": d.get("consume"),
+               "use_by_range": d.get("use_by_range"), "consume_range": d.get("consume_range"), "fresh": d.get("fresh"),
+               "note": d.get("note", ""), "estimate": e["shelf_days"], "source": src}
+        if row["use_by"] and row["consume"]:
+            row["gain"] = round(row["consume"] / row["use_by"] - 1, 2)
+        rows.append(row)
+    both = [r for r in rows if r["use_by"] and r["consume"]]
+    summary = None
+    if both:
+        u = sum(r["use_by"] for r in both) / len(both)
+        c = sum(r["consume"] for r in both) / len(both)
+        summary = {"n": len(both), "use_by": round(u, 1), "consume": round(c, 1), "gain_days": round(c - u, 1)}
+    return {"rows": rows, "summary": summary, "unknown": [n for n in names if not match(n)]}

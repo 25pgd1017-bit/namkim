@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from pathlib import Path
 from typing import Literal
@@ -11,6 +12,8 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from . import agent as A
+from . import core
 from .pipeline import OUT, WHATIF_NIGHTS, Namkim, whatif
 
 app = FastAPI(title="남김없이")
@@ -131,6 +134,32 @@ def decide(plan_id: str, d: Decision) -> dict:
         return {"trace": bot.decide(plan_id, d.approve, d.parts, d.reason), "state": bot.view()}
     except KeyError:
         raise HTTPException(404, "없는 승인 요청")
+
+
+class Names(BaseModel):
+    names: list[str] = Field(default_factory=list, max_length=60)
+
+
+@app.post("/api/dates")
+def dates(n: Names) -> dict:
+    return core.dates_view(n.names)
+
+
+class Photo(BaseModel):
+    image: str = Field(max_length=12_000_000)  # data URL
+
+
+@app.post("/api/photo")
+def photo(p: Photo) -> dict:
+    """냉장고 사진 속 음식을 실제 모델로 알아본다. 모델이 없으면 직접 고르게 안내한다."""
+    if bot.mode != "agent":
+        raise HTTPException(409, "사진 인식은 실제 모델 모드에서만 됩니다. 사진 속 음식을 직접 골라 주세요")
+    m = re.match(r"data:(image/[a-z+.-]+);base64,(.+)", p.image, re.S)
+    if not m:
+        raise HTTPException(422, "이미지 형식을 읽지 못했습니다")
+    found = A.recognize_photo(m.group(2), m.group(1))
+    view = core.dates_view([f["name"] for f in found])
+    return {**view, "seen": found}
 
 
 @app.post("/api/undo")

@@ -310,3 +310,27 @@ def test_freezer_reminder_one_week_before():
     it["freeze_until"] = "2026-12-12"
     c.post("/api/run/e4")
     assert any("냉동한 시금치는 12월 12일까지" in n["text"] for n in bot.state["notices"])
+
+
+def test_dates_view_matches_browser_and_cites_sources():
+    names = ["두부", "요거트", "식빵", "딸기", "우유", "양파", "라면"]
+    py = c.post("/api/dates", json={"names": names}).json()
+    assert py["summary"] == {"n": 3, "use_by": 18.3, "consume": 28.7, "gain_days": 10.3}
+    assert py["unknown"] == ["라면"]
+    assert all(r["source"]["url"].startswith("https://") for r in py["rows"] if r["source"])
+    if shutil.which("node"):
+        js = json.loads(subprocess.check_output(["node", "-e", f"""
+const fs=require('fs');global.window={{}};eval(fs.readFileSync('app/static/engine.js','utf8'));const D='app/data/';
+window.ENGINE.init({{catalog:JSON.parse(fs.readFileSync(D+'catalog.json')),events:JSON.parse(fs.readFileSync(D+'events.json')),profile:JSON.parse(fs.readFileSync(D+'profile.json'))}});
+console.log(JSON.stringify(window.ENGINE.call('/api/dates',{{names:{json.dumps(names, ensure_ascii=False)}}})))"""], cwd=Path(__file__).parent.parent))
+        assert js == py
+
+
+def test_photo_needs_real_model_and_uses_vision_result(monkeypatch):
+    assert c.post("/api/photo", json={"image": "data:image/jpeg;base64,AAAA"}).status_code == 409
+    from app import agent as A
+    from app.pipeline import Namkim
+    monkeypatch.setattr(Namkim, "mode", property(lambda self: "agent"))
+    monkeypatch.setattr(A, "recognize_photo", lambda b64, mime: [{"name": "두부", "confidence": 0.9}, {"name": "수제 피클", "confidence": 0.8}])
+    r = c.post("/api/photo", json={"image": "data:image/jpeg;base64,AAAA"}).json()
+    assert [x["name"] for x in r["rows"]] == ["두부"] and r["unknown"] == ["수제 피클"]

@@ -204,3 +204,18 @@ def answer(question: str, fridge: list[dict], risk: dict, calls: list[dict], tie
                                                  "assign": [{"at": a["at"], "label": a["label"], "ids": a["ids"]} for a in risk["assign"][:12]]}, ensure_ascii=False))
 
     return _run(ASK_PROMPT, [read_fridge, read_risk], f"질문: {question}", "ask", tier, calls)
+
+
+PHOTO_PROMPT = """냉장고 안을 찍은 사진이다. 보이는 음식을 한국어 이름으로 모두 적는다. 포장지에 날짜가 읽히면 그대로 적는다.
+확실하지 않은 것은 confidence를 낮게 적고 보이지 않는 것은 지어내지 않는다.
+JSON 하나만 출력하라: {"foods": [{"name": "두부", "count": 1, "date_text": "2026.12.20까지 또는 빈칸", "confidence": 0.0~1.0}]}"""
+
+
+def recognize_photo(b64: str, mime: str) -> list[dict]:
+    """상위 모델의 이미지 입력으로 사진 속 음식을 고른다. 확신이 낮은 것은 뺀다."""
+    from langchain_core.messages import HumanMessage
+
+    msg = HumanMessage(content=[{"type": "text", "text": PHOTO_PROMPT}, {"type": "image", "base64": b64, "mime_type": mime}])
+    res = model_for("high").invoke([msg])
+    out = extract_json(_text(res))
+    return [f for f in out.get("foods", []) if isinstance(f, dict) and f.get("name") and float(f.get("confidence", 0)) >= 0.5]

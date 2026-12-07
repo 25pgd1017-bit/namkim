@@ -243,6 +243,15 @@ window.ENGINE = (() => {
     const bl = leave ? rm.before.slots.find(s => s.at === leave).blocked : null, kind = (S.calendar.find(e => e.title === bl) || { kind: 'away' }).kind;
     note(level, `${level === 'now' ? `${kind === 'away' ? '출발' : '약속'}까지 ${Math.trunc(hours)}시간. ` : ''}이대로면 ${rm.before.waste.map(w => `${w.name} ${w.grams}g`).join(', ')}이 버려져요 (${rm.before.co2}kgCO2e). 식단과 냉동${rm.share.length ? '과 나눔' : ''} 계획을 승인해 주세요.${rest}`, ev.id);
     return finish(tr, 'propose', `예상 폐기 ${rm.before.grams}g을 ${rm.left_g || 0}g으로 줄이는 계획 승인 요청`); }
+  function datesView(names) { const rows = [], seen = new Set();
+    for (const n of names) { const e = match(n); if (!e || seen.has(e.key)) continue; seen.add(e.key); const d = e.dates || {}, src = (CAT.date_sources || {})[d.src || ''] || null;
+      const row = { name: e.key, kind: e.kind, type: d.type || '', use_by: d.use_by ?? null, consume: d.consume ?? null, use_by_range: d.use_by_range || null, consume_range: d.consume_range || null,
+        fresh: d.fresh || null, note: d.note || '', estimate: e.shelf_days, source: src };
+      if (row.use_by && row.consume) row.gain = pyRound(row.consume / row.use_by - 1, 2); rows.push(row); }
+    const both = rows.filter(r => r.use_by && r.consume); let summary = null;
+    if (both.length) { const u = both.reduce((s, r) => s + r.use_by, 0) / both.length, c = both.reduce((s, r) => s + r.consume, 0) / both.length;
+      summary = { n: both.length, use_by: pyRound(u, 1), consume: pyRound(c, 1), gain_days: pyRound(c - u, 1) }; }
+    return { rows, summary, unknown: names.filter(n => !match(n)) }; }
   const PARTS = ['meals', 'freeze', 'share'], REASONS = { no_share: '나눔은 싫음', will_eat: '이미 먹을 계획이 있음', not_needed: '필요 없음' }, LABEL = { meals: '식단', freeze: '냉동', share: '나눔' };
   function decide(pid, ok, parts, reason) { const p = S.pending; if (!p || p.id !== pid) throw new Error('없는 승인 요청');
     parts = (parts || PARTS).filter(x => PARTS.includes(x)); if (ok && !parts.length) ok = false; S.pending = null; const some = ok && parts.length < PARTS.length;
@@ -358,6 +367,7 @@ window.ENGINE = (() => {
       if (path === '/api/whatif') { const n = +body.nights; if (!(n >= 0 && n <= NIGHTS)) throw new Error('박수는 0에서 6 사이'); return whatif(body.start, n); }
       if ((m = path.match(/^\/api\/run\/(.+)$/))) return { trace: run(m[1]), state: view() };
       if ((m = path.match(/^\/api\/decide\/(.+)$/))) return { trace: decide(m[1], body.approve, body.parts, body.reason), state: view() };
+      if (path === '/api/dates') return datesView(body.names || []);
       if (path === '/api/undo') return { trace: undo(), state: view() };
       if (path === '/api/events') { const n = S.custom.length + 1, ev = { ...clone(body), id: 'u' + n, source: 'user', note: '직접 입력' };
         if (ev.type === 'mail' && !(norm(ev.subject) && norm(ev.body))) throw new Error('제목과 본문을 모두 적어 주세요');

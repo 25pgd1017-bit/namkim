@@ -39,7 +39,13 @@
    "shelf_days": 5,
    "freeze": true,
    "freeze_note": "식감이 단단해지니 찌개용으로",
-   "factor": "Tofu"
+   "factor": "Tofu",
+   "dates": {
+    "type": "두부",
+    "use_by": 17,
+    "consume": 23,
+    "src": "mfds"
+   }
   },
   {
    "key": "우유",
@@ -51,7 +57,11 @@
    "grams": 1000,
    "shelf_days": 7,
    "freeze": false,
-   "factor": "Milk"
+   "factor": "Milk",
+   "dates": {
+    "type": "우유류",
+    "note": "냉장 우유류는 소비기한 표시가 2031년부터라 지금은 유통기한이 적혀 있어요"
+   }
   },
   {
    "key": "요거트",
@@ -66,7 +76,13 @@
    "shelf_days": 10,
    "freeze": false,
    "factor": "Yogurt (Clune 2017)",
-   "factor_note": "Clune 외 2017 메타분석 요거트 중앙값 · LCA 7편"
+   "factor_note": "Clune 외 2017 메타분석 요거트 중앙값 · LCA 7편",
+   "dates": {
+    "type": "발효유",
+    "use_by": 18,
+    "consume": 32,
+    "src": "mfds"
+   }
   },
   {
    "key": "치즈",
@@ -78,7 +94,15 @@
    "grams": 200,
    "shelf_days": 20,
    "freeze": false,
-   "factor": "Cheese"
+   "factor": "Cheese",
+   "dates": {
+    "type": "자연치즈",
+    "consume_range": [
+     34,
+     46
+    ],
+    "src": "mfds_cheese"
+   }
   },
   {
    "key": "달걀",
@@ -106,7 +130,15 @@
    "shelf_days": 2,
    "freeze": true,
    "freeze_note": "한 끼 분량씩 나눠 냉동",
-   "factor": "Poultry Meat"
+   "factor": "Poultry Meat",
+   "dates": {
+    "type": "생닭",
+    "fresh": [
+     1,
+     2
+    ],
+    "src": "usda"
+   }
   },
   {
    "key": "돼지고기",
@@ -122,7 +154,15 @@
    "shelf_days": 3,
    "freeze": true,
    "freeze_note": "한 끼 분량씩 나눠 냉동",
-   "factor": "Pig Meat"
+   "factor": "Pig Meat",
+   "dates": {
+    "type": "생고기",
+    "fresh": [
+     3,
+     5
+    ],
+    "src": "fsis"
+   }
   },
   {
    "key": "고등어",
@@ -137,7 +177,15 @@
    "freeze": true,
    "freeze_note": "손질 후 냉동",
    "factor": "Mackerel (Clune 2017)",
-   "factor_note": "Clune 외 2017 메타분석 고등어 중앙값 · LCA 9편 · 예전 양식 어류 13.63은 과대"
+   "factor_note": "Clune 외 2017 메타분석 고등어 중앙값 · LCA 9편 · 예전 양식 어류 13.63은 과대",
+   "dates": {
+    "type": "기름진 생선",
+    "fresh": [
+     1,
+     3
+    ],
+    "src": "usda"
+   }
   },
   {
    "key": "시금치",
@@ -150,7 +198,15 @@
    "shelf_days": 3,
    "freeze": true,
    "freeze_note": "살짝 데쳐 물기를 짜고 냉동",
-   "factor": "Other Vegetables"
+   "factor": "Other Vegetables",
+   "dates": {
+    "type": "잎채소",
+    "fresh": [
+     1,
+     2
+    ],
+    "src": "ufifas"
+   }
   },
   {
    "key": "콩나물",
@@ -201,7 +257,15 @@
    "shelf_days": 5,
    "freeze": true,
    "freeze_note": "송이로 잘라 데쳐 냉동",
-   "factor": "Brassicas"
+   "factor": "Brassicas",
+   "dates": {
+    "type": "브로콜리",
+    "fresh": [
+     3,
+     5
+    ],
+    "src": "ufifas"
+   }
   },
   {
    "key": "대파",
@@ -276,7 +340,15 @@
    "shelf_days": 3,
    "freeze": true,
    "freeze_note": "꼭지를 떼고 냉동해 스무디로",
-   "factor": "Berries & Grapes"
+   "factor": "Berries & Grapes",
+   "dates": {
+    "type": "베리류",
+    "fresh": [
+     1,
+     2
+    ],
+    "src": "ufifas"
+   }
   },
   {
    "key": "바나나",
@@ -304,7 +376,13 @@
    "freeze": true,
    "freeze_note": "두 장씩 나눠 냉동",
    "factor": "Wheat & Rye",
-   "factor_note": "빵 항목이 있는 메타분석을 찾지 못해 밀 계수로 근사 · 제빵 공정 배출은 빠짐"
+   "factor_note": "빵 항목이 있는 메타분석을 찾지 못해 밀 계수로 근사 · 제빵 공정 배출은 빠짐",
+   "dates": {
+    "type": "빵류",
+    "use_by": 20,
+    "consume": 31,
+    "src": "mfds"
+   }
   },
   {
    "key": "소고기",
@@ -322,7 +400,15 @@
    "freeze": true,
    "freeze_note": "한 번 먹을 만큼 나눠 냉동",
    "factor": "Beef (beef herd)",
-   "factor_note": "세계 평균 육우 계수 · 국내 한우 계수 아님"
+   "factor_note": "세계 평균 육우 계수 · 국내 한우 계수 아님",
+   "dates": {
+    "type": "생고기",
+    "fresh": [
+     3,
+     5
+    ],
+    "src": "fsis"
+   }
   },
   {
    "key": "새우",
@@ -349,7 +435,15 @@
    "freeze": true,
    "freeze_note": "한 토막씩 냉동",
    "factor": "Fish (farmed)",
-   "factor_note": "양식 연어로 보고 양식 어류 계수"
+   "factor_note": "양식 연어로 보고 양식 어류 계수",
+   "dates": {
+    "type": "기름진 생선",
+    "fresh": [
+     1,
+     3
+    ],
+    "src": "usda"
+   }
   },
   {
    "key": "햄",
@@ -366,7 +460,13 @@
    "freeze": true,
    "freeze_note": "한 번 쓸 만큼 냉동",
    "factor": "Pig Meat",
-   "factor_note": "가공육을 돼지고기 계수로 근사"
+   "factor_note": "가공육을 돼지고기 계수로 근사",
+   "dates": {
+    "type": "햄",
+    "use_by": 38,
+    "consume": 57,
+    "src": "mfds_ham"
+   }
   },
   {
    "key": "어묵",
@@ -381,7 +481,13 @@
    "freeze": true,
    "freeze_note": "봉지째 냉동",
    "factor": "Mackerel (Clune 2017)",
-   "factor_note": "생선 가공품을 고등어 계수로 근사"
+   "factor_note": "생선 가공품을 고등어 계수로 근사",
+   "dates": {
+    "type": "어묵",
+    "use_by": 29,
+    "consume": 42,
+    "src": "mfds"
+   }
   },
   {
    "key": "순두부",
@@ -394,7 +500,13 @@
    "shelf_days": 4,
    "freeze": false,
    "freeze_note": "",
-   "factor": "Tofu"
+   "factor": "Tofu",
+   "dates": {
+    "type": "두부",
+    "use_by": 17,
+    "consume": 23,
+    "src": "mfds"
+   }
   },
   {
    "key": "두유",
@@ -423,7 +535,13 @@
    "freeze": false,
    "freeze_note": "",
    "factor": "Brassicas",
-   "factor_note": "발효 공정 배출은 빠짐"
+   "factor_note": "발효 공정 배출은 빠짐",
+   "dates": {
+    "type": "김치",
+    "use_by": 30,
+    "consume": 35,
+    "src": "mfds_2nd"
+   }
   },
   {
    "key": "배추",
@@ -468,7 +586,15 @@
    "shelf_days": 5,
    "freeze": true,
    "freeze_note": "썰어서 냉동",
-   "factor": "Other Vegetables"
+   "factor": "Other Vegetables",
+   "dates": {
+    "type": "버섯",
+    "fresh": [
+     2,
+     3
+    ],
+    "src": "ufifas"
+   }
   },
   {
    "key": "상추",
@@ -499,7 +625,15 @@
    "shelf_days": 7,
    "freeze": true,
    "freeze_note": "채 썰어 냉동",
-   "factor": "Other Vegetables"
+   "factor": "Other Vegetables",
+   "dates": {
+    "type": "피망",
+    "fresh": [
+     3,
+     5
+    ],
+    "src": "ufifas"
+   }
   },
   {
    "key": "부추",
@@ -628,7 +762,19 @@
    "freeze": true,
    "freeze_note": "한 번 먹을 만큼 냉동",
    "factor": "Rice",
-   "factor_note": "쌀 계수로 근사"
+   "factor_note": "쌀 계수로 근사",
+   "dates": {
+    "type": "떡류",
+    "use_by_range": [
+     3,
+     45
+    ],
+    "consume_range": [
+     3,
+     56
+    ],
+    "src": "mfds_2nd"
+   }
   }
  ],
  "dishes": {
@@ -902,5 +1048,35 @@
    "순두부": "찌개"
   }
  },
- "freeze_days": 30
+ "freeze_days": 30,
+ "date_sources": {
+  "mfds": {
+   "name": "식약처 식품유형별 소비기한 참고값 설정실험 결과",
+   "url": "https://www.mfds.go.kr/brd/m_827/view.do?seq=3616"
+  },
+  "mfds_ham": {
+   "name": "식약처 소비기한 참고값 보도 (코메디닷컴 2022)",
+   "url": "https://kormedi.com/1547212/"
+  },
+  "mfds_2nd": {
+   "name": "식약처 2차 소비기한 참고값 보도 (코메디닷컴 2022)",
+   "url": "https://kormedi.com/1552984/"
+  },
+  "mfds_cheese": {
+   "name": "식약처 소비기한 참고값 추가 공개 보도 (코메디닷컴)",
+   "url": "https://kormedi.com/1609771/"
+  },
+  "usda": {
+   "name": "미국 FoodSafety.gov 냉장 보관 기간표",
+   "url": "https://www.foodsafety.gov/keep/charts/storagetimes.html"
+  },
+  "fsis": {
+   "name": "미국 농무부 식품안전검사국 냉장 보관 기간",
+   "url": "https://www.fsis.usda.gov/es/node/3300"
+  },
+  "ufifas": {
+   "name": "플로리다대 UF/IFAS 신선식품 보관 지침",
+   "url": "https://journals.flvc.org/edis/article/download/121163/119872/181559"
+  }
+ }
 }

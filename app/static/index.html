@@ -101,7 +101,7 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#f6f9f8}button:d
 <nav class="nav" id="nav" aria-label="주요 메뉴"><div class="wrap">
   <a class="logo" href="#home"><svg aria-hidden="true"><use href="#i-fridge"/></svg>남김없이</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="메뉴 열기"><span></span><span></span></button>
-  <div class="links" id="links"><a href="#planner" data-route="planner">미리 재보기</a><a href="#live" data-route="live">실시간 데모</a><a href="#method" data-route="method">작동 원리</a><a href="#evaluation" data-route="evaluation">평가</a><a href="#evidence" data-route="evidence">근거</a><a href="#records" data-route="records">실행 기록</a></div>
+  <div class="links" id="links"><a href="#planner" data-route="planner">미리 재보기</a><a href="#live" data-route="live">실시간 데모</a><a href="#photo" data-route="photo">사진으로 기한</a><a href="#method" data-route="method">작동 원리</a><a href="#evaluation" data-route="evaluation">평가</a><a href="#evidence" data-route="evidence">근거</a><a href="#records" data-route="records">실행 기록</a></div>
 </div></nav>
 
 <style>
@@ -193,6 +193,7 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#f6f9f8}button:d
   <nav class="index" aria-label="페이지 목록">
     <a href="#live"><b>실시간 데모</b><span>장을 본 저녁부터 이틀 동안 사건 9개가 여섯 단계 판단을 지나갑니다. 승인과 거절과 되돌리기를 직접 눌러 봅니다.</span><em id="mini-live"></em></a>
     <a href="#planner"><b>떠나기 전에 재보기</b><span>출발 시각과 박수를 바꾸면 그 일정이 생길 때 버려질 양이 바로 나옵니다.</span><em class="mini bars-mini" id="mini-plan" aria-hidden="true"></em></a>
+    <a href="#photo"><b>사진으로 기한 보기</b><span>냉장고 사진을 올리면 음식마다 평균 유통기한과 식약처 소비기한 참고값을 나란히 보여 줍니다.</span><em></em></a>
     <a href="#method"><b>작동 원리</b><span>계산은 규칙이 하고 글을 읽고 쓰는 일만 Deep Agents가 맡습니다. 그 답도 원문과 장부에 다시 대조합니다.</span><em></em></a>
     <a href="#evaluation"><b>평가</b><span>말해야 할 때 말하고 아닐 때 참았는지 사건 45개로 재고 버리는 양이 줄어드는지 300가지 일주일로 흘려 봤습니다.</span><em></em></a>
     <a href="#evidence"><b>근거</b><span>가정 폐기 통계와 식품별 탄소 계수와 소비기한 표시제의 출처입니다.</span><em></em></a>
@@ -371,6 +372,40 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#f6f9f8}button:d
 .edf{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:820px){.edf{grid-template-columns:minmax(0,1fr)}}
 .edf pre{background:var(--bg);border-radius:14px;padding:16px;font-size:14px;line-height:1.7;margin:0;white-space:pre-wrap}
 </style>
+<div class="page" data-page="photo">
+<header class="phead"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>사진으로 기한</span></nav>
+  <h1>유통기한이 지나도 먹을 수 있는 날이 남아 있습니다</h1>
+  <p>냉장고 사진을 올리면 음식마다 예전 유통기한의 평균과 식약처가 실험으로 정한 소비기한 참고값을 나란히 보여 줍니다. 날짜가 적히지 않는 생고기와 채소는 냉장 보관 권장 기간을 씁니다.</p></div></header>
+<section class="band"><div class="wrap">
+  <div class="pgrid">
+    <div class="card">
+      <h3>1. 냉장고 사진</h3>
+      <label class="drop" for="ph-file"><input type="file" id="ph-file" accept="image/*" capture="environment"><span class="phwrap" id="ph-wrap" hidden><img id="ph-img" alt="올린 냉장고 사진"><span id="ph-boxes"></span></span><span id="ph-hint">사진을 찍거나 골라 주세요</span></label>
+      <div class="btns" style="margin-top:12px"><button type="button" class="go" id="ph-ai" disabled>사진 속 음식 AI로 찾기</button></div>
+      <p class="small" id="ph-status" role="status" style="margin-top:10px">AI는 이 브라우저 안에서 돌아가고 사진은 어디에도 보내지 않습니다. 처음 한 번 모델을 내려받는 데 시간이 걸리니 와이파이에서 써 주세요.</p>
+    </div>
+    <div class="card">
+      <h3>2. 사진 속 음식</h3>
+      <p class="small" id="ph-how">AI가 찾은 음식은 자동으로 눌러 둡니다. 틀린 것은 다시 눌러 빼고 빠진 것은 눌러 더해 주세요.</p>
+      <h4 class="phg">공식 기준이 있는 음식</h4><div class="chips pick" id="ph-official"></div>
+      <h4 class="phg">앱 추정치만 있는 음식</h4><div class="chips pick" id="ph-other"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>3. 기한 비교</h3>
+    <div id="ph-sum" class="phsum"></div>
+    <div class="scroll"><table class="evtab"><thead><tr><th>음식</th><th>식품유형</th><th class="n">평균 유통기한</th><th class="n">소비기한 참고값</th><th>근거</th></tr></thead><tbody id="ph-rows"><tr><td colspan="5" class="small">음식을 고르면 여기에 나옵니다.</td></tr></tbody></table></div>
+    <ul class="phnote small">
+      <li>소비기한은 표시된 보관 방법을 지켰을 때 안전하게 먹을 수 있는 기한이고 유통기한은 팔 수 있는 기한입니다. 참고값은 식약처가 품목별 실험으로 정한 잠정값이라 제품마다 다를 수 있으니 포장에 적힌 날짜가 우선입니다.</li>
+      <li>뜯은 식품은 유통기한과 소비기한 모두 안전을 보장하지 않으니 되도록 빨리 드세요.</li>
+      <li>생고기와 생선과 채소의 냉장 기간은 미국 식품안전 기관의 보관 지침이고 구입한 날부터 셉니다.</li>
+    </ul>
+    <div class="btns" style="margin-top:14px"><button class="go" id="ph-add" disabled>고른 음식을 냉장고 장부에 넣기</button></div>
+  </div>
+</div></section>
+<div class="wrap"><a class="nextpage" href="#method"><span class="small">다음</span><b>작동 원리</b></a></div>
+</div>
+
 <div class="page" data-page="method">
 <header class="phead"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>작동 원리</span></nav><h1>LLM은 한가운데 한 칸만 맡습니다</h1><p>계산은 규칙이 하고 글을 읽고 쓰는 일만 Deep Agents가 합니다. 그 답도 다음 칸에서 원문과 장부에 다시 대조합니다.</p></div></header>
 <section class="band howband" id="sec-method"><div class="wrap">
@@ -827,11 +862,65 @@ async function paintReal(){if(!$('real')||$('real').dataset.done)return;let E=wi
   $('real').innerHTML=X?`<h3>실제 모델로 돌린 기록</h3><span class="bdg done">${esc(X.at)} · ${esc(X.mode)}</span><p>저가 ${esc(X.low)} · 상위 ${esc(X.high)} · 기록 ${X.traces}건 · 승격 ${X.escalations}건 · LangSmith ${X.langsmith?esc(X.langsmith)+' 프로젝트':'키 없음 · 자체 기록만'}</p>
     <div class="scroll"><table class="evtab"><thead><tr><th>사건</th><th>행동</th><th>라우팅</th><th>승격</th><th>이유</th></tr></thead><tbody>${X.rows.map(r=>`<tr><td>${esc(r.event)}</td><td>${esc(r.action)}</td><td>${esc(r.route)}</td><td>${esc(r.escalated)}</td><td>${esc(r.reason)}</td></tr>`).join('')}</tbody></table></div>`
    :`<h3>실제 모델로 돌린 기록</h3><span class="bdg wait">아직 없음</span><p>아래 표는 이 브라우저 안의 데모 판독기가 만든 기록입니다. LLM은 부르지 않았습니다. API 키를 .env에 넣고 <code>python scripts/run_real.py</code>를 돌리면 실제 저가와 상위 모델의 판단과 승격이 LangSmith와 이 자리에 남습니다.</p>`}
-const PAGES={home:'남김없이',planner:'미리 재보기',live:'실시간 데모',method:'작동 원리',evaluation:'평가',evidence:'근거',records:'실행 기록'};
+
+/* ---------- 사진으로 기한 ---------- */
+const PH={names:new Set(),img:null,ready:false};
+async function phInit(){if(PH.ready)return;let all=(window.CATALOG_VIEW||[]).map(r=>r[0]);
+  if(!all.length){try{window.CATALOG_VIEW=await (await fetch('/api/catalog')).json();all=window.CATALOG_VIEW.map(r=>r[0])}catch{}}
+  let v;try{v=await api('/api/dates',{names:all})}catch{return}PH.ready=true;
+  const off=v.rows.filter(r=>r.source||r.note).map(r=>r.name),oth=v.rows.filter(r=>!r.source&&!r.note).map(r=>r.name);
+  const chip=n=>`<button type="button" aria-pressed="false" data-ph="${esc(n)}">${esc(n)}</button>`;
+  $('ph-official').innerHTML=off.map(chip).join('');$('ph-other').innerHTML=oth.map(chip).join('')}
+const dd=r=>r.use_by_range?`${r.use_by_range[0]}~${r.use_by_range[1]}일`:r.use_by?`${r.use_by}일`:r.note?'유통기한 표시':'–';
+const cd=r=>r.consume_range?`${r.consume_range[0]}~${r.consume_range[1]}일`:r.consume?`${r.consume}일`:r.fresh?`냉장 ${r.fresh[0]}~${r.fresh[1]}일`:'–';
+async function phPaint(){const names=[...PH.names];$('ph-add').disabled=!names.length;
+  for(const b of document.querySelectorAll('[data-ph]'))b.setAttribute('aria-pressed',PH.names.has(b.dataset.ph));
+  if(!names.length){$('ph-rows').innerHTML='<tr><td colspan="5" class="small">음식을 고르면 여기에 나옵니다.</td></tr>';$('ph-sum').innerHTML='';return}
+  const v=await api('/api/dates',{names});const S2=v.summary;
+  $('ph-sum').innerHTML=S2?`<div><dt>평균 유통기한</dt><dd>${S2.use_by}일</dd></div><div><dt>소비기한 참고값 평균</dt><dd>${S2.consume}일</dd></div><div><dt>더 먹을 수 있는 날</dt><dd style="color:var(--leaf)">+${S2.gain_days}일</dd></div><p class="small" style="grid-column:1/-1;margin-top:6px">두 값이 모두 있는 ${S2.n}가지의 평균입니다.</p>`:'<p class="small">고른 음식 중 유통기한과 소비기한이 둘 다 공개된 것이 없습니다.</p>';
+  $('ph-rows').innerHTML=v.rows.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.gain?` <span class="small" style="color:var(--leaf)">+${Math.round(r.gain*100)}%</span>`:''}</td><td>${esc(r.type||r.kind)}</td><td class="n">${esc(dd(r))}</td><td class="n">${esc(cd(r))}</td>
+    <td class="small">${r.source?`<a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.name)}</a>`:r.note?esc(r.note):`공식 기준 없음 · 영수증에 날짜가 없을 때 앱은 ${r.estimate}일로 추정`}</td></tr>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;const n=b.dataset.ph;PH.names.has(n)?PH.names.delete(n):PH.names.add(n);phPaint()});
+function shrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};img.onerror=no;img.src=u})}
+/* 브라우저 안 이미지 AI: OWL-ViT 제로샷 물체 탐지. 음식 이름을 영어 질의로 주고 사진에서 상자를 찾는다. */
+const VISION={model:'Xenova/owlvit-base-patch32',lib:'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2',threshold:.12,det:null};
+const EN={두부:'tofu',우유:'milk carton',요거트:'yogurt',식빵:'sliced bread',달걀:'eggs',대파:'green onion',양파:'onion',시금치:'spinach',콩나물:'bean sprouts',애호박:'zucchini',
+  양배추:'cabbage',감자:'potato',당근:'carrot',토마토:'tomato',브로콜리:'broccoli',딸기:'strawberries',바나나:'banana',사과:'apple',귤:'orange',포도:'grapes',키위:'kiwi',
+  닭가슴살:'raw chicken',돼지고기:'raw pork',소고기:'raw beef',고등어:'fish',연어:'salmon',새우:'shrimp',햄:'ham',어묵:'fish cake',치즈:'cheese',김치:'kimchi',
+  버섯:'mushrooms',오이:'cucumber',상추:'lettuce',파프리카:'bell pepper',마늘:'garlic',두유:'soy milk',떡:'rice cake',배추:'napa cabbage',부추:'chives',가지:'eggplant',
+  고추:'chili pepper',순두부:'soft tofu'};
+async function visionDetect(src,onStatus){
+  if(!VISION.det){onStatus('AI 모델을 불러오는 중입니다');const {pipeline,env}=await import(VISION.lib);env.allowLocalModels=false;
+    const seen={};VISION.det=await pipeline('zero-shot-object-detection',VISION.model,{dtype:'q8',progress_callback:p=>{if(p.status==='progress'&&p.total){seen[p.file]=[p.loaded,p.total];
+      const L=Object.values(seen).reduce((s,x)=>s+x[0],0),T=Object.values(seen).reduce((s,x)=>s+x[1],0);onStatus(`AI 모델을 내려받는 중 ${Math.round(L/T*100)}% · 처음 한 번만`)}}})}
+  onStatus('사진 속 음식을 찾는 중입니다');
+  const ko=Object.keys(EN).filter(k=>!(window.CATALOG_VIEW||[]).length||(window.CATALOG_VIEW||[]).some(r=>r[0]===k)),labels=ko.map(k=>EN[k]);
+  const out=await VISION.det(src,labels,{threshold:VISION.threshold,percentage:true});
+  return out.map(o=>({name:ko[labels.indexOf(o.label)],score:o.score,box:o.box})).filter(o=>o.name)}
+function drawBoxes(found){const img=$('ph-img'),W=img.naturalWidth||1,H=img.naturalHeight||1,pct=v=>v<=1.0001;
+  $('ph-boxes').innerHTML=found.map(o=>{const b=o.box,k=pct(b.xmax)?1:0,x0=k?b.xmin:b.xmin/W,y0=k?b.ymin:b.ymin/H,x1=k?b.xmax:b.xmax/W,y1=k?b.ymax:b.ymax/H;
+    return `<span class="bx" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%"><i>${esc(o.name)} ${Math.round(o.score*100)}</i></span>`}).join('')}
+$('ph-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let data;try{data=await shrink(f)}catch{$('ph-status').textContent='이 사진을 열지 못했습니다. 다른 사진을 골라 주세요';return}
+  $('ph-img').src=data;$('ph-wrap').hidden=false;$('ph-hint').hidden=true;$('ph-boxes').innerHTML='';PH.data=data;$('ph-ai').disabled=false;await phInit();
+  $('ph-status').textContent='사진을 올렸습니다. AI로 찾기를 누르거나 오른쪽에서 보이는 음식을 직접 눌러 주세요'});
+$('ph-ai').addEventListener('click',async()=>{if(!PH.data)return;const btn=$('ph-ai'),say=t=>{$('ph-status').textContent=t};btn.disabled=true;
+  try{let names=[];
+    if(!LOCAL){try{const v=await api('/api/photo',{image:PH.data});names=(v.seen||[]).map(f=>(v.rows.find(x=>f.name.includes(x.name)||x.name.includes(f.name))||{}).name).filter(Boolean);
+      say(`실제 모델이 ${names.length}가지를 찾았습니다${v.unknown.length?` · 목록에 없는 것: ${v.unknown.join(', ')}`:''}. 틀린 것은 눌러서 고쳐 주세요`)}catch{names=null}}
+    if(LOCAL||names===null){const found=await visionDetect(PH.data,say);drawBoxes(found);const best={};for(const o of found)best[o.name]=Math.max(best[o.name]||0,o.score);names=Object.keys(best);
+      say(names.length?`브라우저 AI가 ${names.length}가지를 찾았습니다. 상자 옆 숫자는 확신 정도이고 틀릴 수 있으니 오른쪽에서 고쳐 주세요`:'AI가 확실히 찾은 음식이 없습니다. 오른쪽에서 직접 눌러 주세요')}
+    names.forEach(n=>PH.names.add(n));phPaint()}
+  catch(err){console.error(err);say('AI를 불러오지 못했습니다. 인터넷 연결을 확인하거나 오른쪽에서 직접 눌러 주세요')}
+  finally{btn.disabled=false}});
+$('ph-add').addEventListener('click',async()=>{const v=await api('/api/dates',{names:[...PH.names]});const G=Object.fromEntries((window.CATALOG_VIEW||[]).map(r=>[r[0],r]));
+  const body='사진으로 확인한 구매 재료\n'+v.rows.map(r=>`- ${r.name} 1개`).join('\n')+'\n결제 완료';
+  try{await api('/api/events',{type:'mail',at:iso(ms(S.clock)+6e4),sender:'사진',subject:'[사진] 냉장고 사진으로 넣은 재료',body});location.hash='#live'}catch(err){$('ph-status').textContent=err.message}});
+const PAGES={home:'남김없이',planner:'미리 재보기',live:'실시간 데모',photo:'사진으로 기한',method:'작동 원리',evaluation:'평가',evidence:'근거',records:'실행 기록'};
 const door=$('door');
 const NUM={planner:'I',live:'II',method:'III',evaluation:'IV',evidence:'V',records:'VI'};
 function sweep(){const v=$('veil');if(!v||reduce)return;v.classList.remove('go');void v.offsetWidth;v.classList.add('go')}
-function route(){let h=location.hash.slice(1);if(!(h in PAGES))h='home';if(h==='evaluation')paintEval();if(h==='records')paintReal();
+function route(){let h=location.hash.slice(1);if(!(h in PAGES))h='home';if(h==='evaluation')paintEval();if(h==='photo')phInit();if(h==='records')paintReal();
   for(const pg of document.querySelectorAll('.page'))pg.classList.toggle('on',pg.dataset.page===h);
   for(const a of document.querySelectorAll('[data-route]'))a.toggleAttribute('aria-current',a.dataset.route===h),a.dataset.route===h&&a.setAttribute('aria-current','page');
   const slot=h==='live'?$('slot-live'):$('slot-home');if(door.parentNode!==slot)slot.appendChild(door);
@@ -944,6 +1033,18 @@ input,select,textarea{color:var(--ink)}
 .tile .go,.nextpage b{color:var(--ink)}
 .nextpage{border-color:var(--line);background:var(--paper)}
 .sim{margin-top:56px}
+.pgrid>.card{margin:0}.pgrid{align-items:start;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.drop{display:grid;place-items:center;min-height:260px;margin-top:12px;border:1px dashed #9fb1b1;border-radius:14px;background:var(--paper2);cursor:pointer;overflow:hidden;position:relative;color:var(--mute)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}.drop img{width:auto;max-width:100%;max-height:420px;display:block}
+.phwrap{position:relative;display:inline-block;max-width:100%}.phwrap[hidden]{display:none!important}#ph-boxes{position:absolute;inset:0;pointer-events:none}
+.bx{position:absolute;border:2px solid var(--ink);border-radius:6px;box-shadow:0 0 0 1px #f6f9f8cc}.bx i{position:absolute;left:-2px;top:-24px;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;background:var(--ink);color:#f6f9f8;padding:2px 6px;border-radius:5px}.drop:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.phg{font-size:14px;font-weight:600;margin:16px 0 8px}
+.pick button[aria-pressed=true]{background:var(--ink);color:#f6f9f8;border-color:var(--ink)}
+.phsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin:8px 0 18px}
+.phsum div{padding:14px 16px 6px;border-right:1px solid var(--line)}.phsum div:first-child{padding-left:0}.phsum div:last-child{border-right:0}
+.phsum dt{font-size:13px;color:var(--mute)}.phsum dd{margin:0;font-family:"Hahmlet Variable",serif;font-size:clamp(26px,3vw,38px);letter-spacing:-.03em}
+.phnote{margin:14px 0 0;padding-left:18px;line-height:1.65}.phnote li{margin:4px 0}
+
 th.n{text-align:right}
 .evt{grid-template-columns:3.6em minmax(0,1fr) auto;align-items:start}
 .evt .row{grid-column:auto;flex-direction:column;align-items:flex-end;gap:4px}
