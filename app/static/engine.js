@@ -283,9 +283,17 @@ window.ENGINE = (() => {
       const by = Object.fromEntries(live.map(i => [i.id, i]));
       return { intent: 'risk', text: `지금 일정대로면 ${r.waste.map(w => `${w.name} ${w.grams}g (소비기한 ${md(w.expiry)})`).join(' · ')}. 합계 ${r.grams}g, ${r.co2}kgCO2e가 버려져요.`, cites: r.waste.filter(w => by[w.id]).map(w => cite(by[w.id])) }; }
     if (gone) return { intent: 'gone', text: `${jo(gone.name, '은', '는')} ${gone.status === 'fresh' ? '나눔으로 보냈거나 다 먹어서' : '장부에서 빠져서'} 냉장고에 남아 있지 않아요.`, cites: [cite(gone)] };
+    if (e && !it) return { intent: 'absent', text: `${jo(e.key, '은', '는')} 장부에 없어요. 장 본 기록에 없거나 다른 이름으로 적혔을 수 있어요.`, cites: [] };
+    if (it && q.includes('보관') && it.status === 'frozen') return { intent: 'store', text: `${jo(it.name, '은', '는')} 냉동 칸에 있어요. ${md(it.freeze_until)}까지 드시면 돼요.`, cites: [cite(it)] };
+    if (it && q.includes('보관')) return { intent: 'store', text: `${jo(it.name, '은', '는')} 냉장으로 ${md(it.expiry)}까지예요. ${it.freeze ? `냉동하면 한 달쯤 더 둘 수 있어요. ${it.freeze_note}` : '냉동은 권하지 않아요.'}`, cites: [cite(it)] };
     if (it && ['언제', '기한', '까지'].some(w => q.includes(w))) return { intent: 'expiry', text: `${jo(it.name, '은', '는')} ${md(it.expiry)}까지예요. (${it.expiry_from})`, cites: [cite(it)] };
     if (it && ['남', '얼마'].some(w => q.includes(w))) return { intent: 'left', text: `${jo(it.name, '은', '는')} ${it.left}끼 분량, 약 ${pyRound(it.grams * it.left / it.portions)}g 남았어요.`, cites: [cite(it)] };
-    if (['먼저', '뭐 먹', '먹어야'].some(w => q.includes(w))) { const fresh = live.filter(i => i.status === 'fresh').sort((a, b) => cmp(a.expiry, b.expiry) || cmp(a.name, b.name)).slice(0, 3);
+    if (['저녁', '점심', '아침', '해 먹', '메뉴'].some(w => q.includes(w))) { const by = Object.fromEntries(live.map(i => [i.id, i]));
+      const nx = [...r.assign].sort((a, b) => cmp(a.at, b.at)).find(a => a.ids.some(k => by[k]));
+      if (!nx) return { intent: 'meal', text: '아직 배정된 끼니가 없어요. 장 본 기록이 들어오면 계획을 세워요.', cites: [] };
+      const used = [...new Set(nx.ids)].filter(k => by[k]).map(k => by[k]);
+      return { intent: 'meal', text: `다음 끼니는 ${md(nx.at)} ${nx.label}이에요. ${used.map(i => i.name).join(', ')}부터 쓰면 기한 안에 다 먹을 수 있어요.`, cites: used.map(cite) }; }
+    if (['먼저', '뭐 먹', '먹어야', '부터'].some(w => q.includes(w))) { const fresh = live.filter(i => i.status === 'fresh').sort((a, b) => cmp(a.expiry, b.expiry) || cmp(a.name, b.name)).slice(0, 3);
       if (!fresh.length) return { intent: 'first', text: '냉장고에 먹을 재료가 없어요.', cites: [] };
       return { intent: 'first', text: '소비기한이 가까운 순서로 ' + fresh.map(i => { const a = nxt[i.id]; return `${i.name} (${md(i.expiry)}까지` + (a ? `, ${md(a.at)} ${a.label}에 배정)` : ', 배정된 끼니 없음)'); }).join(' · ') + ' 순이에요.', cites: fresh.map(cite) }; }
     if (q.includes('냉동')) { const fz = live.filter(i => i.status === 'frozen'), can = r.waste.filter(w => w.freeze);

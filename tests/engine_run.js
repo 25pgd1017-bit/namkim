@@ -39,7 +39,7 @@ step(E.call('/api/run/e3'));
 const pv = E.call('/api/state').preview;
 step(E.call('/api/decide/' + E.call('/api/state').pending.id, { approve }));
 for (const e of ['e4', 'e5', 'e6', 'e7', 'e9']) step(E.call('/api/run/' + e));
-const asks = ['우유 언제까지야?', '뭐 먼저 먹어야 해?', '버려질 거 있어?', '두부 얼마나 남았어?', '냉동한 거 뭐야', '탄소 얼마야', '오늘 날씨 어때?'].map(q => { const t = E.call('/api/ask', { q }).trace; return [t.action, t.answer.text, t.answer.cites.map(c => c.id)]; });
+const asks = ['우유 언제까지야?', '뭐 먼저 먹어야 해?', '버려질 거 있어?', '두부 얼마나 남았어?', '냉동한 거 뭐야', '탄소 얼마야', '오늘 날씨 어때?', '소고기 언제까지야?', '닭가슴살 어떻게 보관해?', '오늘 저녁 뭐 해 먹지?', '외박 가기 전에 뭐부터 먹을까?'].map(q => { const t = E.call('/api/ask', { q }).trace; return [t.action, t.answer.text, t.answer.cites.map(c => c.id)]; });
 const upd = ['콩나물 다 먹었어', '딸기 버렸어', '닭가슴살 냉동했어', '애호박 반 먹었어', '김치 먹었어'].map(q => { const t = E.call('/api/ask', { q }).trace; return [t.action, t.reason, t.answer && t.answer.text]; });
 step(E.call('/api/events', { type: 'consume', at: '2026-12-09T09:00', item: '두부', amount: 'all' }));
 step(E.call('/api/events', { type: 'calendar', at: '2026-12-09T09:20', op: 'remove', event: { id: 'c-trip', title: '학과 MT', kind: 'away', start: '2026-12-08T17:00', end: '2026-12-11T18:00' } }));

@@ -486,12 +486,26 @@ def answer_rule(state: dict, now: datetime, q: str) -> dict:
     if gone:
         how = "나눔으로 보냈거나 다 먹어서" if gone["status"] == "fresh" else "장부에서 빠져서"
         return {"intent": "gone", "text": f"{jo(gone['name'], '은', '는')} {how} 냉장고에 남아 있지 않아요.", "cites": [cite(gone)]}
+    if e and not it:
+        return {"intent": "absent", "text": f"{jo(e['key'], '은', '는')} 장부에 없어요. 장 본 기록에 없거나 다른 이름으로 적혔을 수 있어요.", "cites": []}
+    if it and "보관" in q and it["status"] == "frozen":
+        return {"intent": "store", "text": f"{jo(it['name'], '은', '는')} 냉동 칸에 있어요. {md(it['freeze_until'])}까지 드시면 돼요.", "cites": [cite(it)]}
+    if it and "보관" in q:
+        tip = f"냉동하면 한 달쯤 더 둘 수 있어요. {it['freeze_note']}" if it["freeze"] else "냉동은 권하지 않아요."
+        return {"intent": "store", "text": f"{jo(it['name'], '은', '는')} 냉장으로 {md(it['expiry'])}까지예요. {tip}", "cites": [cite(it)]}
     if it and any(w in q for w in ("언제", "기한", "까지")):
         return {"intent": "expiry", "text": f"{jo(it['name'], '은', '는')} {md(it['expiry'])}까지예요. ({it['expiry_from']})", "cites": [cite(it)]}
     if it and any(w in q for w in ("남", "얼마")):
         g = round(it["grams"] * it["left"] / it["portions"])
         return {"intent": "left", "text": f"{jo(it['name'], '은', '는')} {it['left']}끼 분량, 약 {g}g 남았어요.", "cites": [cite(it)]}
-    if any(w in q for w in ("먼저", "뭐 먹", "먹어야")):
+    if any(w in q for w in ("저녁", "점심", "아침", "해 먹", "메뉴")):
+        by = {i["id"]: i for i in live}
+        nx = next((a for a in sorted(r["assign"], key=lambda a: a["at"]) if any(k in by for k in a["ids"])), None)
+        if not nx:
+            return {"intent": "meal", "text": "아직 배정된 끼니가 없어요. 장 본 기록이 들어오면 계획을 세워요.", "cites": []}
+        used = [by[k] for k in dict.fromkeys(nx["ids"]) if k in by]
+        return {"intent": "meal", "text": f"다음 끼니는 {md(nx['at'])} {nx['label']}이에요. {', '.join(i['name'] for i in used)}부터 쓰면 기한 안에 다 먹을 수 있어요.", "cites": [cite(i) for i in used]}
+    if any(w in q for w in ("먼저", "뭐 먹", "먹어야", "부터")):
         fresh = sorted((i for i in live if i["status"] == "fresh"), key=lambda i: (i["expiry"], i["name"]))[:3]
         if not fresh:
             return {"intent": "first", "text": "냉장고에 먹을 재료가 없어요.", "cites": []}

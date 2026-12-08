@@ -713,6 +713,7 @@ function render(st){
   if($('mini-live'))$('mini-live').textContent=`${st.processed.length} / ${st.events.length}개 사건 보냄`+(st.pending?' · 승인 대기 1건':'');
   $('mini-rec').textContent=st.traces.length+'건';
   try{storyPaint()}catch(e){console.error(e)}
+  if(location.hash==='#ask')try{askPrep()}catch(e){console.error(e)}
   $('log-rows').innerHTML=st.traces.slice().reverse().map(t=>`<tr><td class="nowrap">${md(t.at)} ${hm(t.at)}</td><td>${esc(t.title)}</td><td><b class="res-${esc(t.action)}">${ACT[t.action]||esc(t.action)}</b></td><td>${esc(t.reason)}</td>
     <td>${(t.route||[]).map(r=>`<span class="tier ${esc(r.tier)}" style="display:inline-block;margin:0 4px 4px 0">${TIER[r.tier]||esc(r.tier)}</span>`).join('')}</td><td>${t.evidence.map(e=>`<span class="${e.verified?'ok':'no'}">${esc(e.quote)}</span>`).join('<br>')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">기록 없음</td></tr>';
 }
@@ -998,7 +999,7 @@ async function openAI(){const sw=$('ai-sw');if(OPEN.gen||sw.classList.contains('
   try{const T=await import(OPEN.lib);OPEN.TS=T.TextStreamer;
     OPEN.gen=await T.pipeline('text-generation',OPEN.model,{dtype:gpu?'q4f16':'q4',device:gpu?'webgpu':'wasm',progress_callback:x=>{if(x.status==='progress'&&x.total){files[x.file]=[x.loaded,x.total];const v=Object.values(files),a=v.reduce((s,f)=>s+f[0],0),b=v.reduce((s,f)=>s+f[1],0);$('ai-fill').style.width=(100*a/b).toFixed(1)+'%';$('ai-lbl').textContent=`열린 AI 받는 중 ${Math.round(100*a/b)}%`}}});
     sw.className='ai-sw ready';$('ai-lbl').textContent='열린 AI 켜짐';$('ai-bar').hidden=true;$('ai-sub').textContent='Qwen3 0.6B · 이 기기 안에서 실행 중. 답에 나온 재료는 장부와 다시 대조합니다.'}
-  catch(e){console.error(e);sw.className='ai-sw';$('ai-lbl').textContent='다시 켜기';$('ai-bar').hidden=true;$('ai-sub').textContent='모델을 받지 못했습니다. 와이파이에서 다시 눌러 주세요.'}}
+  catch(e){console.error(e);sw.className='ai-sw err';$('ai-lbl').textContent='다시 켜기';$('ai-bar').hidden=true;$('ai-sub').textContent='모델을 받지 못했습니다. 와이파이에서 다시 눌러 주세요.'}}
 $('ai-on').addEventListener('click',openAI);
 function bubble(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('thread').appendChild(d);$('thread').scrollTop=1e9;return d}
 function groundCheck(text){const live=new Set(S.fridge.filter(i=>i.left>0).map(i=>i.name)),fs=factSheet();
@@ -1012,7 +1013,7 @@ async function askChat(q){q=q.trim();if(!q||OPEN.busy)return;OPEN.busy=true;$('c
   try{res=await api('/api/ask',{q});render(res.state)}catch(e){b.innerHTML=`<p>${esc(e.message)}</p>`;OPEN.busy=false;$('csend').disabled=false;return}
   const t=res.trace,upd=(t.stages||[]).some(x=>x.result==='건너뜀'||x.result==='장부 반영'),grounded=t.action!=='hold'||upd;
   if(grounded&&t.answer&&t.answer.text)b.innerHTML=`<div class="ledger"><small>${upd&&t.action!=='hold'?'장부를 고쳤어요':'장부 확인'}</small><p>${esc(t.answer.text)}</p>${(t.answer.cites||[]).length?`<div class="cites">${t.answer.cites.map(c=>`<span>${esc(c.item)}</span>`).join('')}</div>`:''}</div>`;
-  if(upd||!OPEN.gen){if(!upd&&!OPEN.gen)b.insertAdjacentHTML('beforeend',grounded?`<p class="nudge">더 자유롭게 묻고 싶다면<button type="button" data-aion>열린 AI 켜기</button></p>`:`<div class="ledger"><small>장부 밖 질문</small><p>장부의 재료와 기한으로는 답할 수 없는 질문이에요. 열린 AI를 켜면 냉장고를 알고 있는 채로 자유롭게 답해요.</p><p class="nudge" style="margin-top:6px"><button type="button" data-aion style="margin-left:0">열린 AI 켜기</button></p></div>`);
+  if(upd||!OPEN.gen){if(!upd&&!OPEN.gen)b.insertAdjacentHTML('beforeend',grounded?(OPEN.nudged?'':(OPEN.nudged=1,`<p class="nudge">더 자유롭게 묻고 싶다면<button type="button" data-aion>열린 AI 켜기</button></p>`)):`<div class="ledger"><small>장부 밖 질문</small><p>장부의 재료와 기한으로는 답할 수 없는 질문이에요. 열린 AI를 켜면 냉장고를 알고 있는 채로 자유롭게 답해요.</p><p class="nudge" style="margin-top:6px"><button type="button" data-aion style="margin-left:0">열린 AI 켜기</button></p></div>`);
     OPEN.busy=false;$('csend').disabled=false;$('thread').scrollTop=1e9;return}
   b.insertAdjacentHTML('beforeend','<div class="aiw"><small>열린 AI</small><p class="typing"></p></div>');const out=b.querySelector('.aiw p');let raw='';
   const msgs=[{role:'system',content:SYS+'\n\n'+factSheet()},...OPEN.hist.slice(-4),{role:'user',content:q+' /no_think'}];
@@ -1024,7 +1025,13 @@ async function askChat(q){q=q.trim();if(!q||OPEN.busy)return;OPEN.busy=true;$('c
   OPEN.busy=false;$('csend').disabled=false;$('thread').scrollTop=1e9}
 $('composer').addEventListener('submit',e=>{e.preventDefault();askChat($('cq').value)});
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)askChat(b.textContent)});
-$('thread').addEventListener('click',e=>{if(e.target.closest('[data-aion]'))openAI()});
+$('thread').addEventListener('click',async e=>{if(e.target.closest('[data-aion]'))openAI();
+  if(e.target.closest('[data-sample]')){const ev=S.events.find(x=>x.type==='mail'&&!S.processed.includes(x.id));if(!ev)return;e.target.disabled=true;
+    try{const res=await api('/api/run/'+ev.id,{});render(res.state);$('ask-empty').remove();bubble('bot',`<div class="ledger"><small>예시 데이터</small><p>예시 장보기 메일이 들어와 장부에 ${res.state.fridge.filter(i=>i.left>0).length}가지가 있어요. 이제 물어보세요.</p></div>`)}
+    catch(x){e.target.disabled=false;bubble('bot',`<p>${esc(x.message)}</p>`)}}});
+/* 장 본 기록이 없으면 대화가 비어 보이므로 예시 장보기를 넣는 길을 먼저 보여준다 */
+function askPrep(){if(!S||$('ask-empty')||S.processed.length)return;
+  bubble('bot','<div class="ledger"><small>시작하기</small><p>아직 장 본 기록이 없어 냉장고에 대파와 양파만 있어요. 예시 장보기 메일을 넣으면 재료 9가지가 장부에 들어와요.</p><p class="nudge" style="margin-top:8px"><button type="button" data-sample style="margin-left:0">예시 장보기 넣기</button></p></div>').id='ask-empty'}
 
 let FXALL=false;
 function fxPaint(F){F=F||window.CATALOG_VIEW||[];const q=($('fx-q').value||'').trim(),max=Math.max(...F.map(r=>+r[2]||0),1);
@@ -1039,7 +1046,7 @@ const NUM={planner:'I',live:'II',method:'III',evaluation:'IV',evidence:'V',recor
 function sweep(){const v=$('veil');if(!v||reduce)return;v.classList.remove('go');void v.offsetWidth;v.classList.add('go')}
 function navTone(){const h=location.hash.slice(1)||'home',c=document.querySelector(`.page[data-page="${h in PAGES?h:'home'}"] .cover,.page[data-page="${h in PAGES?h:'home'}"] .phead.photo`);document.body.classList.toggle('over',!!c&&scrollY<(c.offsetHeight-80))}
 addEventListener('scroll',navTone,{passive:true});
-function route(){let h=location.hash.slice(1);if(!(h in PAGES))h='home';document.body.classList.toggle('home',h==='home');document.body.classList.toggle('app',h==='ask'||(h==='live'&&$('detail').hidden));requestAnimationFrame(navTone);if(h==='evaluation')paintEval();if(h==='photo')phInit();if(h==='records')paintReal();
+function route(){let h=location.hash.slice(1);if(!(h in PAGES))h='home';document.body.classList.toggle('home',h==='home');document.body.classList.toggle('app',h==='ask'||(h==='live'&&$('detail').hidden));requestAnimationFrame(navTone);if(h==='evaluation')paintEval();if(h==='photo')phInit();if(h==='ask')askPrep();if(h==='records')paintReal();
   for(const pg of document.querySelectorAll('.page'))pg.classList.toggle('on',pg.dataset.page===h);
   for(const a of document.querySelectorAll('[data-route]'))a.toggleAttribute('aria-current',a.dataset.route===h),a.dataset.route===h&&a.setAttribute('aria-current','page');
   const slot=h==='live'?$('slot-live'):$('slot-home');if(door.parentNode!==slot)slot.appendChild(door);
@@ -1228,7 +1235,7 @@ body.home .page.on{animation:fadein .5s ease}@keyframes fadein{from{opacity:0}to
 .composer input{flex:1;border:0;background:none;font-size:16px;min-height:44px;outline:none;padding:0}
 .send{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fbfaf7;border:0;display:grid;place-items:center;padding:0;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:760px){.ch-head{flex-direction:column;gap:12px}.ai-sw{max-width:none;width:100%}.ch-head>div>p{display:none}.ai-sub{display:none}.ai-sw.loading .ai-sub,.ai-sw.ready .ai-sub{display:block}}
+@media(max-width:760px){.ch-head{flex-direction:column;gap:12px}.ai-sw{max-width:none;width:100%}.ch-head>div>p{display:none}.ai-sub{display:none}.ai-sw.loading .ai-sub,.ai-sw.ready .ai-sub,.ai-sw.err .ai-sub{display:block}}
 
 /* 웹 디자인 점검 반영 */
 .cover-in>.cstats{order:3;margin:clamp(24px,4vw,40px) 0 0}
