@@ -88,6 +88,20 @@ def add(ev: NewEvent) -> dict:
     return {"trace": bot.run(e["id"]), "state": bot.view()}
 
 
+class Lab(BaseModel):
+    expiry: dict[str, str] = Field(default_factory=dict, max_length=200)
+
+
+@app.post("/api/lab")
+def lab(l: Lab) -> dict:
+    """온도 실험실: 예측한 기한으로 두 배정 방식을 비교한다. 장부는 바꾸지 않는다."""
+    ids = {i["id"] for i in bot.state["fridge"]}
+    for k, v in l.expiry.items():
+        if k not in ids or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+            raise HTTPException(422, "재료 id나 날짜 형식이 맞지 않습니다")
+    return core.compare(bot.state, core.dt(bot.state["clock"]), l.expiry)
+
+
 class WhatIf(BaseModel):
     start: str
     nights: int = Field(ge=0, le=WHATIF_NIGHTS)

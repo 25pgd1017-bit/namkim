@@ -114,6 +114,15 @@ window.ENGINE = (() => {
     if (!live.length) return { waste: [], grams: 0, co2: 0, assign: [], slots: [] };
     const end = live.map(i => i.expiry).sort().pop(), sl = slots(st.profile, st.calendar, now, end, tent), r = assignOptimal(items, sl, st.profile.per_meal), w = wasteOf(items, r.left);
     return { waste: w, grams: w.reduce((a, x) => a + x.grams, 0), co2: pyRound(w.reduce((a, x) => a + (x.co2 || 0), 0), 3), assign: r.assign, slots: sl }; }
+  // 같은 장부를 그리디(EDF)와 최소비용 유량으로 각각 배정해 버려질 양을 비교한다. expiry는 {id: 새 기한}
+  function compare(st, now, expiry) { expiry = expiry || {}; const dr = (st.history || {}).dropped || {};
+    const items = st.fridge.filter(i => !i.unsure).map(i => { let e = expiry[i.id] || i.expiry; if ((dr[i.name] || 0) >= 2 && !(i.id in expiry)) e = addDays(e, -1); return { ...i, expiry: e }; });
+    const live = items.filter(i => i.status === 'fresh' && i.left > 0), out = { slots: [], items: live.map(i => ({ id: i.id, name: i.name, expiry: i.expiry, left: i.left })) };
+    if (!live.length) { for (const k of ['edf', 'opt']) out[k] = { assign: [], waste: [], grams: 0, co2: 0 }; return out; }
+    const sl = slots(st.profile, st.calendar, now, live.map(i => i.expiry).sort().pop(), false); out.slots = sl;
+    for (const [k, f] of [['edf', edf], ['opt', assignOptimal]]) { const r = f(items, sl, st.profile.per_meal), w = wasteOf(items, r.left);
+      out[k] = { assign: r.assign, waste: w, grams: w.reduce((a, x) => a + x.grams, 0), co2: pyRound(w.reduce((a, x) => a + (x.co2 || 0), 0), 3) }; }
+    return out; }
   function remedy(st, now) { const before = risk(st, now), fz = before.waste.filter(w => w.freeze).map(w => w.id);
     const sim = { ...st, fridge: st.fridge.map(i => fz.includes(i.id) ? { ...i, status: 'frozen' } : i) }, after = risk(sim, now);
     const shareOn = st.profile.share !== false, share = shareOn ? after.waste : [], leftG = share.length || !after.waste.length ? 0 : after.grams;
@@ -372,6 +381,9 @@ window.ENGINE = (() => {
       if (path === '/api/reset') { S = empty(); return view(); }
       if (path === '/api/profile') { for (const k of ['breakfast', 'share', 'min_alert_g', 'per_meal', 'auto_eat']) if (body[k] !== undefined && body[k] !== null) S.profile[k] = body[k]; return view(); }
       if (path === '/api/ask') { if (!norm(body.q)) throw new Error('질문을 적어 주세요'); return { trace: ask(body.q), state: view() }; }
+      if (path === '/api/lab') { const ex = body.expiry || {}, ids = new Set(S.fridge.map(i => i.id));
+        for (const k in ex) if (!ids.has(k) || !/^\d{4}-\d{2}-\d{2}$/.test(ex[k])) throw new Error('재료 id나 날짜 형식이 맞지 않습니다');
+        return compare(S, S.clock, ex); }
       if (path === '/api/whatif') { const n = +body.nights; if (!(n >= 0 && n <= NIGHTS)) throw new Error('박수는 0에서 6 사이'); return whatif(body.start, n); }
       if ((m = path.match(/^\/api\/run\/(.+)$/))) return { trace: run(m[1]), state: view() };
       if ((m = path.match(/^\/api\/decide\/(.+)$/))) return { trace: decide(m[1], body.approve, body.parts, body.reason), state: view() };

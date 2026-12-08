@@ -334,3 +334,23 @@ def test_photo_needs_real_model_and_uses_vision_result(monkeypatch):
     monkeypatch.setattr(A, "recognize_photo", lambda b64, mime: [{"name": "두부", "confidence": 0.9}, {"name": "수제 피클", "confidence": 0.8}])
     r = c.post("/api/photo", json={"image": "data:image/jpeg;base64,AAAA"}).json()
     assert [x["name"] for x in r["rows"]] == ["두부"] and r["unknown"] == ["수제 피클"]
+
+
+def test_lab_compare_matches_browser_engine():
+    """온도 실험실 비교(EDF 대 최소비용 유량)가 두 엔진에서 같고 최적 배정이 그리디보다 나쁘지 않다."""
+    if not shutil.which("node"):
+        pytest.skip("node 없음")
+    bot.reset()
+    for e in ("e1", "e2"):
+        c.post(f"/api/run/{e}")
+    st = c.get("/api/state").json()
+    f = [i for i in st["fridge"] if i["left"] > 0 and i["status"] == "fresh"]
+    res = []
+    for ov in ({}, {f[0]["id"]: "2026-12-08"}, {i["id"]: "2026-12-09" for i in f}):
+        r = c.post("/api/lab", json={"expiry": ov}).json()
+        assert r["opt"]["grams"] <= r["edf"]["grams"]
+        res.append([r["edf"]["grams"], r["opt"]["grams"], [w["name"] for w in r["edf"]["waste"]], [w["name"] for w in r["opt"]["waste"]],
+                    [[a["at"], a["ids"]] for a in r["opt"]["assign"]], len(r["slots"])])
+    js = json.loads(subprocess.check_output(["node", str(Path(__file__).parent / "engine_run.js"), "lab"]))
+    assert js == res
+    assert c.post("/api/lab", json={"expiry": {"없는id": "2026-12-08"}}).status_code == 422

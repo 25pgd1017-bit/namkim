@@ -101,7 +101,7 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
 <nav class="nav" id="nav" aria-label="주요 메뉴"><div class="wrap">
   <a class="logo" href="#home"><svg aria-hidden="true"><use href="#i-fridge"/></svg>남김없이</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="메뉴 열기"><span></span><span></span></button>
-  <div class="links" id="links"><a href="#planner" data-route="planner">미리 재보기</a><a href="#live" data-route="live">실시간 데모</a><a href="#ask" data-route="ask">AI에게 묻기</a><a href="#photo" data-route="photo">사진으로 기한</a><a href="#method" data-route="method">작동 원리</a><a href="#evaluation" data-route="evaluation">평가</a><a href="#evidence" data-route="evidence">근거</a><a href="#records" data-route="records">실행 기록</a></div>
+  <div class="links" id="links"><a href="#planner" data-route="planner">미리 재보기</a><a href="#live" data-route="live">실시간 데모</a><a href="#ask" data-route="ask">AI에게 묻기</a><a href="#lab" data-route="lab">온도 실험실</a><a href="#photo" data-route="photo">사진으로 기한</a><a href="#method" data-route="method">작동 원리</a><a href="#evaluation" data-route="evaluation">평가</a><a href="#evidence" data-route="evidence">근거</a><a href="#records" data-route="records">실행 기록</a></div>
 </div></nav>
 
 <style>
@@ -148,8 +148,8 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
     <nav class="launch" aria-label="바로 가기">
       <a href="#live" class="lt main"><b>하루 데모 시작하기</b><span>사건 9개를 한 장씩 넘겨 봐요</span></a>
       <a href="#ask" class="lt"><b>AI에게 묻기</b><span>냉장고를 아는 AI와 대화</span></a>
+      <a href="#lab" class="lt"><b>온도 실험실</b><span>예측미생물학과 최적 배정</span></a>
       <a href="#photo" class="lt"><b>사진으로 기한</b><span>유통기한과 소비기한 비교</span></a>
-      <a href="#planner" class="lt"><b>떠나기 전에 재보기</b><span>출발 시각에 따른 버려질 양</span></a>
       <a href="#evaluation" class="lt"><b>평가와 근거</b><span>정확도 · 시뮬레이션 · 출처</span></a>
     </nav>
     <p class="cover-note">위 숫자는 무작위 일주일 300가지를 흘려 본 시뮬레이션 평균입니다</p>
@@ -427,6 +427,74 @@ button.go{background:var(--leaf);border-color:var(--leaf);color:#fbfaf7}button:d
   </div>
 </section>
 </div>
+<div class="page" data-page="lab">
+<header class="phead"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>온도 실험실</span></nav><h1>냉장고가 1도 따뜻하면 무엇이 먼저 상할까</h1><p>세균이 자라는 속도는 온도에 따라 바뀝니다. 예측미생물학의 제곱근 모형으로 내 냉장고 온도에서 기한을 다시 계산하고 두 가지 배정 방법이 버리는 양을 비교합니다. 장부는 바꾸지 않습니다.</p></div></header>
+<section class="band"><div class="wrap lab">
+  <div class="lab-grid">
+    <div class="lab-ctl">
+      <h2 class="lab-h">1. 냉장고 온도를 고르세요</h2>
+      <div class="lseg" id="lab-prof" role="radiogroup" aria-label="온도 상황">
+        <button type="button" role="radio" data-p="const" aria-checked="true">일정한 온도</button>
+        <button type="button" role="radio" data-p="door" aria-checked="false">문을 자주 열 때</button>
+        <button type="button" role="radio" data-p="outage" aria-checked="false">정전 6시간</button>
+        <button type="button" role="radio" data-p="data" aria-checked="false">직접 잰 온도</button>
+      </div>
+      <label class="lab-row" id="lab-trow">냉장고 온도 <output id="lab-tv">5.3°C</output><input type="range" id="lab-t" min="0" max="12" step="0.1" value="5.3"></label>
+      <p class="lab-note" id="lab-pnote">영국 가정 냉장고 998대를 잰 평균이 5.3°C였습니다.</p>
+      <div id="lab-dbox" hidden>
+        <label class="lab-row" for="lab-data" style="display:block">시간과 온도를 한 줄에 하나씩 적어 주세요. 예: 0 4.1</label>
+        <textarea id="lab-data" rows="6" spellcheck="false" placeholder="0 4.1&#10;6 4.6&#10;12 7.9&#10;18 5.0&#10;24 4.3"></textarea>
+        <p class="lab-note" id="lab-derr" role="status"></p>
+      </div>
+      <details class="lab-adv"><summary>모형 값 바꾸기</summary>
+        <label class="lab-row">성장이 멈추는 온도 T<sub>min</sub> <output id="lab-mv">-10°C</output><input type="range" id="lab-min" min="-20" max="0" step="0.5" value="-10"></label>
+        <label class="lab-row">표시 기한의 기준 온도 <output id="lab-rv">4°C</output><input type="range" id="lab-ref" min="2" max="8" step="0.5" value="4"></label>
+      </details>
+      <svg class="lab-chart" id="lab-tchart" viewBox="0 0 360 150" role="img" aria-label="앞으로 7일 냉장고 온도"></svg>
+    </div>
+    <div class="lab-out">
+      <h2 class="lab-h">2. 이 온도에서 다시 계산한 결과</h2>
+      <div class="lab-kpi">
+        <div><dt>세균이 자라는 속도</dt><dd id="lab-rr">1.00배</dd></div>
+        <div><dt>최적 배정이 버리는 양</dt><dd id="lab-opt">0g</dd></div>
+        <div><dt>기한 순서대로 먹으면</dt><dd id="lab-edf">0g</dd></div>
+      </div>
+      <p class="lab-sum" id="lab-sum"></p>
+      <ol class="lab-items" id="lab-items"></ol>
+    </div>
+  </div>
+
+  <h2 class="lab-h" style="margin-top:56px">3. 온도와 버려지는 양</h2>
+  <p class="lab-note">0°C부터 12°C까지 0.5도씩 일정한 온도로 다시 계산했습니다. 같은 장부와 같은 일정에서 온도만 바꾼 결과입니다.</p>
+  <p class="lab-leg"><span class="k1"></span>최소비용 유량<span class="k2"></span>기한 순서 그리디</p>
+  <svg class="lab-chart wide" id="lab-curve" viewBox="0 0 720 260" role="img" aria-label="온도에 따른 예상 폐기량"></svg>
+
+  <h2 class="lab-h" style="margin-top:56px">4. 두 배정 방법은 무엇이 다를까</h2>
+  <p class="lab-note" id="lab-why"></p>
+  <div class="lseg" id="lab-alg" role="radiogroup" aria-label="배정 방법"><button type="button" role="radio" data-a="opt" aria-checked="true">최소비용 유량</button><button type="button" role="radio" data-a="edf" aria-checked="false">기한 순서 그리디</button></div>
+  <div class="lab-bip"><svg id="lab-bip" role="img" aria-label="재료와 끼니를 잇는 배정 그림"></svg></div>
+
+
+  <h2 class="lab-h" style="margin-top:56px">5. 내 실험으로 모형 맞추기</h2>
+  <p class="lab-note">같은 우유나 두부를 서로 다른 온도에 두고 상할 때까지 며칠 걸렸는지 적어 보세요. 상하는 속도는 일수의 역수이므로 √(1/일수)와 온도로 직선을 맞추면 기울기 b와 성장이 멈추는 온도 T<sub>min</sub>을 얻습니다.</p>
+  <div class="fit-grid">
+    <div><label class="lab-row" for="fit-data" style="display:block">온도(°C)와 상할 때까지 걸린 일수를 한 줄에 하나씩</label>
+      <textarea id="fit-data" rows="5" spellcheck="false" placeholder="2 13.9&#10;4 9.7&#10;8 6.3&#10;12 3.9"></textarea>
+      <div class="lseg" style="margin-top:8px"><button type="button" id="fit-ex">예시 값 채우기</button><button type="button" id="fit-run" class="go">직선 맞추기</button><button type="button" id="fit-use" disabled>이 T<sub>min</sub>을 실험실에 쓰기</button></div>
+      <p class="lab-note" id="fit-out" role="status">예시 값은 모형에서 만든 가상의 숫자이며 실험값이 아닙니다.</p></div>
+    <svg class="lab-chart" id="fit-chart" viewBox="0 0 360 220" role="img" aria-label="온도와 상하는 속도의 제곱근"></svg>
+  </div>
+  <details class="lab-math"><summary>계산 방법과 근거</summary>
+    <ol>
+      <li><b>제곱근 모형</b> 세균의 성장 속도 r의 제곱근은 성장이 멈추는 온도 T<sub>min</sub>보다 높은 구간에서 온도에 비례합니다. √r = b(T − T<sub>min</sub>). 그래서 기준 온도 대비 상대 속도는 ((T − T<sub>min</sub>) ÷ (T<sub>ref</sub> − T<sub>min</sub>))²입니다.</li>
+      <li><b>온도 이력 적분</b> 온도가 시간에 따라 바뀌면 10분마다 상대 속도를 더해 기준 온도에서의 남은 시간을 얼마나 빨리 써 버리는지 셉니다. 쌓인 값이 남은 시간과 같아지는 순간이 새 기한입니다.</li>
+      <li><b>배정</b> 재료와 끼니를 그래프로 놓고 최소비용 유량으로 버려지는 끼니 수를 최소로 만듭니다. 비교 대상은 끼니마다 기한이 가장 이른 재료부터 고르는 그리디입니다.</li>
+      <li><b>한계</b> T<sub>min</sub> −10°C는 우유와 생선을 상하게 하는 저온성 세균에서 나온 값이라 채소나 빵에는 맞지 않을 수 있습니다. 표시 기한이 4°C 보관을 전제로 했다는 것도 가정입니다. 안전 판단은 반드시 표시 기한을 따르세요.</li>
+    </ol>
+    <p class="lab-ref">Ratkowsky 외 (1982) Relationship between temperature and growth rate of bacterial cultures. Journal of Bacteriology 149(1) 1–5 · Chandler와 McMeekin (1989) Temperature function integration as the basis of an accelerated method to predict the shelf life of pasteurized homogenized milk. Food Microbiology 6(2) 105–111 · Biglia 외 (2018) Temperature and energy performance of domestic cold appliances in households in England. International Journal of Refrigeration · James 외 (2008) A review of the performance of domestic refrigerators. Journal of Food Engineering 87(1) 2–10 · Ahuja, Magnanti, Orlin (1993) Network Flows. Prentice Hall</p>
+  </details>
+</div></section>
+</div>
 <div class="page" data-page="photo">
 <header class="phead photo" style="--ph:url('https://images.unsplash.com/photo-1752766074879-62b66c5f3477?auto=format&fit=crop&w=2000&q=72')"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#home">남김없이</a><span aria-hidden="true">›</span><span>사진으로 기한</span></nav>
   <h1>유통기한이 지나도 먹을 수 있는 날이 남아 있습니다</h1>
@@ -599,7 +667,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" aria-hidden="true"><button class="x" id="sh-x" aria-label="닫기">×</button><div id="sh-body"></div></aside>
 <footer class="foot"><div class="wrap fgrid">
   <div class="fbrand"><a class="logo" href="#home">남김없이</a><p>일정이 바뀌면 냉장고가 먼저 압니다. 버려질 음식이 생길 때만 말을 거는 개인 비서입니다.</p></div>
-  <nav aria-label="바닥 메뉴"><h4>둘러보기</h4><a href="#planner">미리 재보기</a><a href="#live">실시간 데모</a><a href="#method">작동 원리</a><a href="#evaluation">평가</a><a href="#evidence">근거</a><a href="#records">실행 기록</a></nav>
+  <nav aria-label="바닥 메뉴"><h4>둘러보기</h4><a href="#planner">미리 재보기</a><a href="#live">실시간 데모</a><a href="#ask">AI에게 묻기</a><a href="#lab">온도 실험실</a><a href="#method">작동 원리</a><a href="#evaluation">평가</a><a href="#evidence">근거</a><a href="#records">실행 기록</a></nav>
   <div><h4>근거 자료</h4><a href="https://www.unep.org/resources/publication/food-waste-index-report-2024">UNEP 2024</a><a href="https://ourworldindata.org/grapher/ghg-per-kg-poore">Poore &amp; Nemecek 2018</a><a href="https://doi.org/10.1016/j.jclepro.2016.04.082">Clune 외 2017</a><a href="https://www.korea.kr/news/healthView.do?newsId=148911057">식약처 소비기한 표시제</a></div>
   <div><h4>출품</h4><p>2026 LangChain Personal Agent Hackathon</p></div>
   <p class="fnote">민지와 메일과 일정은 시연용 가상 데이터입니다. 실제 모델 실행 기록과 사람 라벨과 실사용 결과는 평가와 실행 기록 페이지에 측정한 그대로 표시합니다.</p>
@@ -714,6 +782,7 @@ function render(st){
   $('mini-rec').textContent=st.traces.length+'건';
   try{storyPaint()}catch(e){console.error(e)}
   if(location.hash==='#ask')try{askPrep()}catch(e){console.error(e)}
+  if(location.hash==='#lab'&&!LAB.last)labRun();
   $('log-rows').innerHTML=st.traces.slice().reverse().map(t=>`<tr><td class="nowrap">${md(t.at)} ${hm(t.at)}</td><td>${esc(t.title)}</td><td><b class="res-${esc(t.action)}">${ACT[t.action]||esc(t.action)}</b></td><td>${esc(t.reason)}</td>
     <td>${(t.route||[]).map(r=>`<span class="tier ${esc(r.tier)}" style="display:inline-block;margin:0 4px 4px 0">${TIER[r.tier]||esc(r.tier)}</span>`).join('')}</td><td>${t.evidence.map(e=>`<span class="${e.verified?'ok':'no'}">${esc(e.quote)}</span>`).join('<br>')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">기록 없음</td></tr>';
 }
@@ -763,7 +832,7 @@ async function refreshWhatif(){if(!S)return;const n=+$('w-n').value,start=$('w-d
     const g=$('w-g');g.textContent=fmtG(r.grams);g.className=r.grams?'bad':'zero';
     $('w-c').textContent=r.grams?`${(+r.co2).toFixed(2)}kgCO2e가 함께 버려집니다${r.extra>0&&r.extra<r.grams?` · 이 일정 때문에 늘어나는 양 ${fmtG(r.extra)}`:''}`:'버려질 음식이 없습니다';
     $('w-items').innerHTML=r.waste.map(w=>`<span class="pill ${w.freeze?'ice':'but'}">${esc(w.name)} ${fmtG(w.grams)}${w.freeze?' · 냉동 가능':''}</span>`).join('');
-    const mx=Math.max(1,...r.curve);$('mini-plan').innerHTML=r.curve.map((v,k)=>`<i class="${k===n?'on':''}" style="height:${Math.max(4,v/mx*100)}%"></i>`).join('');
+    const mx=Math.max(1,...r.curve);if($('mini-plan'))$('mini-plan').innerHTML=r.curve.map((v,k)=>`<i class="${k===n?'on':''}" style="height:${Math.max(4,v/mx*100)}%"></i>`).join('');
     $('w-bars').innerHTML=r.curve.map((v,k)=>`<div class="${k===n?'on':''}"><span>${v?fmtG(v):'0'}</span><i style="height:${Math.max(2,v/mx*100)}%"></i><span>${k===0?'당일':k+'박'}</span></div>`).join('');
   }catch(e){$('w-span').textContent=e.message}}
 for(const id of ['w-day','w-time','w-n'])$(id).addEventListener('input',refreshWhatif);
@@ -1040,13 +1109,112 @@ function fxPaint(F){F=F||window.CATALOG_VIEW||[];const q=($('fx-q').value||'').t
   $('factors').innerHTML=show.map(r=>{const v=+r[2]||0,[shelf,frz]=String(r[3]).split(' · ');return `<li><div class="fx-top"><b>${esc(r[0])}</b><span class="fx-v">${esc(r[2])}<small> kgCO2e/kg</small></span></div><div class="fx-bar"><i style="width:${(100*Math.sqrt(v/max)).toFixed(1)}%"></i></div><p>${esc(r[1].replace(/\s*\(.*$/,''))} · 기본 기한 ${esc(shelf)}${frz?' · '+esc(frz):''}</p></li>`}).join('')||'<li><p>찾는 재료가 없어요.</p></li>';
   $('fx-more').hidden=!!q||rows.length<=10;$('fx-more').textContent=FXALL?'접기':`${F.length}가지 모두 보기`}
 $('fx-q').addEventListener('input',()=>fxPaint());$('fx-more').addEventListener('click',()=>{FXALL=!FXALL;fxPaint()});
-const PAGES={home:'남김없이',planner:'미리 재보기',live:'실시간 데모',photo:'사진으로 기한',ask:'AI에게 묻기',method:'작동 원리',evaluation:'평가',evidence:'근거',records:'실행 기록'};
+
+/* ---------- 온도 실험실 ----------
+   1) 제곱근 모형: 상대 성장 속도 RR(T) = ((T - Tmin)/(Tref - Tmin))^2, T <= Tmin이면 0
+   2) 온도 이력 적분: 10분마다 RR을 더해 기준 온도의 남은 시간을 다 쓰는 시점을 새 기한으로 본다
+   3) 새 기한으로 그리디(EDF)와 최소비용 유량 배정을 다시 돌려 버려질 양을 비교한다 */
+const LAB={p:'const',alg:'opt',last:null,seq:0};const cmp=(a,b)=>a<b?-1:a>b?1:0;
+const RR=(T,mn,rf)=>T<=mn?0:((T-mn)/(rf-mn))**2;
+function labParse(txt){const pts=[];for(const [k,line] of txt.split('\n').entries()){const t=line.trim();if(!t)continue;
+    const m=t.match(/^(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)$/);if(!m)throw new Error(`${k+1}번째 줄을 읽지 못했습니다. 시간과 온도를 숫자 두 개로 적어 주세요`);
+    const h=+m[1],T=+m[2];if(h<0||h>24*60)throw new Error(`${k+1}번째 줄 시간이 범위를 벗어났습니다`);if(T<-30||T>40)throw new Error(`${k+1}번째 줄 온도 ${T}°C는 냉장고 온도로 보기 어렵습니다`);pts.push([h,T])}
+  if(pts.length<2)throw new Error('두 줄 이상 적어 주세요');pts.sort((a,b)=>a[0]-b[0]);return pts}
+// 시각 h(지금부터 몇 시간 뒤)의 냉장고 온도
+function labTemp(h){if(LAB.force!=null)return LAB.force;const T0=+$('lab-t').value;
+  if(LAB.p==='const')return T0;
+  if(LAB.p==='door'){const d=h%24;let T=T0;for(const o of [7.5,13,19.5]){const x=d-o;if(x>=0&&x<1.5)T=Math.max(T,T0+5*Math.exp(-x*60/12))}return T}
+  if(LAB.p==='outage'){if(h<24||h>=33)return T0;if(h<30)return T0+(15-T0)*(h-24)/6;return 15-(15-T0)*(h-30)/3}
+  const P=LAB.pts||[[0,T0],[1,T0]],span=P[P.length-1][0]||1,x=P.length>1&&span>0?h%span:0;
+  for(let i=1;i<P.length;i++)if(x<=P[i][0]){const [a,ta]=P[i-1],[b,tb]=P[i];return b===a?tb:ta+(tb-ta)*(x-a)/(b-a)}return P[P.length-1][1]}
+// 기준 온도에서 L시간 남은 재료가 이 온도 이력에서 실제로 버티는 시간
+function labLife(L){const mn=+$('lab-min').value,rf=+$('lab-ref').value,dt=1/6;let acc=0,t=0;
+  while(acc<L&&t<24*90){acc+=RR(labTemp(t+dt/2),mn,rf)*dt;t+=dt}return acc>=L?t-(acc-L)/Math.max(RR(labTemp(t),mn,rf),1e-9):Infinity}
+const labDate=ms=>{const d=new Date(ms);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`};
+function labPredict(){const now=Date.parse(S.clock+':00Z'),out={},rows=[];
+  for(const i of S.fridge){if(i.left<=0||i.status!=='fresh'||i.unsure)continue;
+    const L=(Date.parse(i.expiry+'T23:59:00Z')-now)/36e5;if(L<=0)continue;const t=labLife(L);
+    const nd=t===Infinity?i.expiry:labDate(now+Math.min(t,24*365)*36e5);out[i.id]=nd;rows.push({i,L,t,nd})}return {out,rows}}
+function labMean(){let a=0,n=0;for(let h=0;h<24*7;h+=1/6){a+=labTemp(h);n++}return a/n}
+function labMeanRR(){const mn=+$('lab-min').value,rf=+$('lab-ref').value;let a=0,n=0;for(let h=0;h<24*7;h+=1/6){a+=RR(labTemp(h),mn,rf);n++}return a/n}
+function labTChart(){const W=360,H=150,l=32,r=8,t=10,b=24,hs=24*7,ts=[];for(let h=0;h<=hs;h+=1)ts.push(labTemp(h));
+  const lo=Math.min(0,...ts),hi=Math.max(12,...ts),X=h=>l+(W-l-r)*h/hs,Y=T=>t+(H-t-b)*(1-(T-lo)/(hi-lo)),rf=+$('lab-ref').value;
+  let g=`<line class="ax" x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}"/><line class="ref" x1="${l}" y1="${Y(rf)}" x2="${W-r}" y2="${Y(rf)}"/><text x="${W-r}" y="${Y(rf)-4}" text-anchor="end">기준 ${rf}°C</text>`;
+  for(const T of [0,4,8,12])if(T>=lo&&T<=hi)g+=`<text x="${l-6}" y="${Y(T)+4}" text-anchor="end">${T}°</text>`;
+  for(let d=0;d<=7;d++)g+=`<text x="${X(d*24)}" y="${H-6}" text-anchor="middle">${d?d+'일':'지금'}</text>`;
+  g+=`<path class="ln" d="${ts.map((T,h)=>(h?'L':'M')+X(h).toFixed(1)+' '+Y(T).toFixed(1)).join('')}"/>`;$('lab-tchart').innerHTML=g}
+async function labRun(){if(!S||!$('lab-items'))return;const my=++LAB.seq;
+  if(LAB.p==='data'){try{LAB.pts=labParse($('lab-data').value||$('lab-data').placeholder);$('lab-derr').textContent=`${LAB.pts.length}개 측정값을 ${LAB.pts[LAB.pts.length-1][0]}시간 주기로 되풀이합니다`}catch(e){$('lab-derr').textContent=e.message;return}}
+  $('lab-tv').textContent=(+$('lab-t').value).toFixed(1)+'°C';$('lab-mv').textContent=$('lab-min').value+'°C';$('lab-rv').textContent=$('lab-ref').value+'°C';
+  labTChart();const {out,rows}=labPredict();
+  let res;try{res=await api('/api/lab',{expiry:out})}catch(e){$('lab-sum').textContent=e.message;return}if(my!==LAB.seq)return;LAB.last=res;
+  const base=await api('/api/lab',{expiry:{}});if(my!==LAB.seq)return;
+  const rr=labMeanRR();$('lab-rr').textContent=rr.toFixed(2)+'배';$('lab-opt').textContent=fmtG(res.opt.grams);$('lab-edf').textContent=fmtG(res.edf.grams);
+  const meal={};for(const a of res.opt.assign)for(const k of a.ids)if(!meal[k]||a.at>meal[k])meal[k]=a.at;
+  const wasted=new Set(res.opt.waste.map(w=>w.id)),d=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+  rows.sort((a,b)=>cmp(a.nd,b.nd));
+  $('lab-items').innerHTML=rows.length?rows.map(({i,nd})=>{const k=d(i.expiry,nd);return `<li class="${k<0?'early':k>0?'late':''}"><b>${esc(i.name)}</b><span class="dd">${md(nd)} ${k?`(${k>0?'+':''}${k}일)`:'(같음)'}</span><span class="sub">표시 ${md(i.expiry)}${meal[i.id]?` · 마지막 배정 ${md(meal[i.id])} ${hm(meal[i.id])}`:''}${wasted.has(i.id)?' · <span class="warn">이 온도에선 다 먹기 전에 상함</span>':''}</span></li>`}).join(''):'<li><span class="sub">냉장 칸에 계산할 재료가 없습니다. 실시간 데모에서 장보기 사건을 먼저 보내 주세요.</span></li>';
+  const dg=res.opt.grams-base.opt.grams,mean=labMean();
+  $('lab-sum').textContent=rows.length?`평균 ${mean.toFixed(1)}°C에서 세균은 기준 온도보다 ${rr.toFixed(2)}배 빠르게 자랍니다. 표시 기한 그대로일 때보다 최적 배정 기준 ${dg>0?fmtG(dg)+' 더':dg<0?fmtG(-dg)+' 덜':'같은 양을'} 버리게 됩니다.`:'';
+  labBip();labWhy(res);labCurve(my)}
+function labWhy(res){const g=res.edf.grams-res.opt.grams;
+  $('lab-why').textContent=g>0?`이 온도에서는 기한 순서대로 먹으면 ${fmtG(res.edf.grams)}, 최소비용 유량으로 배정하면 ${fmtG(res.opt.grams)}를 버립니다. 그리디는 지금 끼니에 기한이 가장 이른 재료를 채우느라 나중 끼니에만 먹을 수 있는 재료의 자리를 남기지 못합니다. 유량 모형은 모든 끼니를 한꺼번에 보고 버려지는 끼니 수를 최소로 만듭니다.`
+    :`이 온도에서는 두 방법이 버리는 양이 ${fmtG(res.opt.grams)}로 같습니다. 온도를 올리거나 정전을 골라 기한이 몰리게 하면 차이가 생깁니다. 최소비용 유량은 증명된 최적이라 그리디보다 많이 버리는 경우는 없습니다.`}
+function labBip(){const r=LAB.last;if(!r)return;const A=r[LAB.alg],items=[...r.items].sort((a,b)=>cmp(a.expiry,b.expiry)||cmp(a.name,b.name)),sl0=r.slots.filter(s=>!s.blocked),lastAt=A.assign.reduce((m,a)=>a.at>m?a.at:m,''),sl=sl0.filter(s=>s.at<=lastAt);
+  const narrow=innerWidth<760,rowH=narrow?22:26,top=28,H=top+Math.max(items.length,sl.length)*rowH+12,W=narrow?360:720,xl=narrow?128:200,xr=narrow?250:520,Y=(k,n)=>top+k*rowH+(Math.max(items.length,sl.length)-n)*rowH/2;
+  const iy={},sy={};items.forEach((it,k)=>iy[it.id]=Y(k,items.length)+rowH/2);sl.forEach((s,k)=>sy[s.at]=Y(k,sl.length)+rowH/2);
+  const left={};for(const it of items)left[it.id]=it.left;let e='';for(const a of A.assign)for(const k of a.ids){left[k]--;if(iy[k]!==undefined&&sy[a.at]!==undefined)e+=`<path class="e" d="M${xl} ${iy[k]}C${(xl+xr)/2} ${iy[k]} ${(xl+xr)/2} ${sy[a.at]} ${xr} ${sy[a.at]}"/>`}
+  let g=`<text x="0" y="14" class="m">재료 · 기한</text><text x="${W}" y="14" class="m" text-anchor="end">끼니</text>`+e;
+  for(const it of items){const w=A.waste.find(x=>x.id===it.id);g+=`<circle cx="${xl}" cy="${iy[it.id]}" r="4" class="${w?'w':''}"/><text x="${xl-10}" y="${iy[it.id]+4}" text-anchor="end">${esc(it.name)} ${md(it.expiry)}${w?` · ${w.units}끼 버림`:''}</text>`}
+  for(const s of sl)g+=`<circle cx="${xr}" cy="${sy[s.at]}" r="4"/><text x="${xr+10}" y="${sy[s.at]+4}">${md(s.at)} ${s.label}</text>`;
+  const svg=$('lab-bip');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g}
+async function labCurve(my){const pts=[];
+  try{for(let T=0;T<=12.001;T+=0.5){LAB.force=T;const {out}=labPredict();LAB.force=null;const r=await api('/api/lab',{expiry:out});if(my!==LAB.seq)return;pts.push([T,r.opt.grams,r.edf.grams])}}
+  finally{LAB.force=null}
+  const narrow=innerWidth<760,W=narrow?360:720,H=narrow?220:260,l=narrow?48:56,rp=narrow?8:16,t=16,b=36,mx=Math.max(100,...pts.map(p=>p[2])),X=T=>l+(W-l-rp)*T/12,Y=g=>t+(H-t-b)*(1-g/mx),cur=LAB.p==='const'?+$('lab-t').value:labMean();
+  let g=`<line class="ax" x1="${l}" y1="${H-b}" x2="${W-rp}" y2="${H-b}"/>`;
+  for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line class="ax" x1="${l}" y1="${Y(v)}" x2="${W-rp}" y2="${Y(v)}" stroke-opacity=".5"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${fmtG(Math.round(v))}</text>`}
+  for(let T=0;T<=12;T+=narrow?4:2)g+=`<text x="${X(T)}" y="${H-12}" text-anchor="${T===12?'end':'middle'}">${T}°C</text>`;
+  g+=`<path class="ln2" d="${pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[2]).toFixed(1)).join('')}"/><path class="ln" d="${pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}"/>`;
+  g+=`<line class="now" x1="${X(Math.min(12,cur))}" y1="${t}" x2="${X(Math.min(12,cur))}" y2="${H-b}"/><text x="${X(Math.min(12,cur))+(cur>9?-6:6)}" y="${t+12}" text-anchor="${cur>9?'end':'start'}">지금 ${cur.toFixed(1)}°C</text>`;
+  $('lab-curve').setAttribute('viewBox',`0 0 ${W} ${H}`);$('lab-curve').innerHTML=g;LAB.curve=pts}
+
+/* 5. 최소제곱 직선: y = √(1/일수), x = 온도. √r = b(T - Tmin)이므로 Tmin = -절편/기울기 */
+let FIT=null;
+function fitRun(){const P=[];const lines=($('fit-data').value||'').split('\n');
+  for(const [k,line] of lines.entries()){const t=line.trim();if(!t)continue;const m=t.match(/^(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)$/);
+    if(!m){$('fit-out').textContent=`${k+1}번째 줄을 읽지 못했습니다. 온도와 일수를 숫자 두 개로 적어 주세요`;return}
+    const T=+m[1],L=+m[2];if(T<-30||T>40){$('fit-out').textContent=`${k+1}번째 줄 온도 ${T}°C는 범위를 벗어났습니다`;return}P.push([T,L])}
+  if(!P.length){$('fit-out').textContent='온도와 일수를 적거나 예시 값 채우기를 눌러 주세요';return}
+  if(P.length<3){$('fit-out').textContent='세 온도 이상 적어 주세요';return}
+  if(P.some(([,L])=>!(L>0))){$('fit-out').textContent='일수는 0보다 커야 합니다';return}
+  if(new Set(P.map(p=>p[0])).size<2){$('fit-out').textContent='서로 다른 온도가 두 개 이상 필요합니다';return}
+  const x=P.map(p=>p[0]),y=P.map(p=>Math.sqrt(1/p[1])),n=x.length,mx=x.reduce((a,v)=>a+v,0)/n,my=y.reduce((a,v)=>a+v,0)/n;
+  const sxx=x.reduce((a,v)=>a+(v-mx)**2,0),sxy=x.reduce((a,v,k)=>a+(v-mx)*(y[k]-my),0),b=sxy/sxx,a=my-b*mx,ssr=y.reduce((s,v,k)=>s+(v-(a+b*x[k]))**2,0),sst=y.reduce((s,v)=>s+(v-my)**2,0),r2=sst?1-ssr/sst:1;
+  if(!(b>0)){$('fit-out').textContent='온도가 높을수록 빨리 상해야 모형이 맞습니다. 데이터를 다시 확인해 주세요';$('fit-use').disabled=true;return}
+  const tmin=-a/b;FIT={b,a,tmin,r2,P};$('fit-use').disabled=!(tmin>=-20&&tmin<=0);
+  $('fit-out').textContent=`기울기 b ${b.toFixed(4)} · T_min ${tmin.toFixed(1)}°C · 결정계수 R² ${r2.toFixed(3)} · 데이터 ${n}개${tmin<-20||tmin>0?' · T_min이 -20~0°C 밖이라 실험실에 쓰지 않습니다':''}`;
+  const W=360,H=220,l=48,rp=12,t=12,bt=32,xs=[Math.min(tmin,...x)-1,Math.max(...x)+1],ymax=Math.max(...y)*1.15,X=v=>l+(W-l-rp)*(v-xs[0])/(xs[1]-xs[0]),Y=v=>t+(H-t-bt)*(1-v/ymax);
+  let g=`<line class="ax" x1="${l}" y1="${Y(0)}" x2="${W-rp}" y2="${Y(0)}"/><line class="ax" x1="${l}" y1="${t}" x2="${l}" y2="${H-bt}"/>`;
+  g+=`<text x="${l-6}" y="${t+10}" text-anchor="end">√(1/일)</text><text x="${W-rp}" y="${H-6}" text-anchor="end">온도 °C</text>`;
+  for(const v of [xs[0],0,xs[1]].map(Math.round))g+=`<text x="${X(v)}" y="${H-bt+16}" text-anchor="middle">${v}</text>`;
+  g+=`<path class="ln" d="M${X(tmin)} ${Y(0)}L${X(xs[1])} ${Y(a+b*xs[1])}"/><circle cx="${X(tmin)}" cy="${Y(0)}" r="4" fill="var(--tomato)"/><text x="${X(tmin)}" y="${Y(0)-10}" text-anchor="middle">T_min ${tmin.toFixed(1)}°C</text>`;
+  for(let k=0;k<n;k++)g+=`<circle class="dot" cx="${X(x[k])}" cy="${Y(y[k])}" r="4"/>`;$('fit-chart').innerHTML=g}
+$('fit-ex').addEventListener('click',()=>{$('fit-data').value='2 13.9\n4 9.7\n8 6.3\n12 3.9';fitRun()});
+$('fit-run').addEventListener('click',fitRun);
+$('fit-use').addEventListener('click',()=>{if(!FIT)return;$('lab-min').value=Math.round(FIT.tmin*2)/2;labRun();$('fit-out').textContent+=` · 실험실 T_min을 ${$('lab-min').value}°C로 바꿨습니다`});
+const NOTE={const:'영국 가정 냉장고 998대를 잰 평균이 5.3°C였습니다. 권장 온도는 그보다 낮습니다.',door:'하루 세 번 문을 열어 5도 올랐다가 십여 분에 걸쳐 돌아오는 경우입니다.',outage:'내일 저녁 6시간 동안 15°C까지 올랐다가 3시간에 걸쳐 돌아오는 경우입니다.',data:'온도계로 몇 시간마다 잰 값을 적으면 그 패턴이 되풀이된다고 보고 계산합니다.'};
+function labSet(p){LAB.p=p;for(const b of $('lab-prof').children)b.setAttribute('aria-checked',b.dataset.p===p);$('lab-dbox').hidden=p!=='data';$('lab-trow').hidden=p==='data';$('lab-pnote').textContent=NOTE[p];labRun()}
+$('lab-prof').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)labSet(b.dataset.p)});
+$('lab-alg').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;LAB.alg=b.dataset.a;for(const x of $('lab-alg').children)x.setAttribute('aria-checked',x===b);labBip()});
+let labT=0;for(const id of ['lab-t','lab-min','lab-ref','lab-data'])$(id).addEventListener('input',()=>{clearTimeout(labT);labT=setTimeout(labRun,250)});
+const PAGES={home:'남김없이',planner:'미리 재보기',live:'실시간 데모',photo:'사진으로 기한',ask:'AI에게 묻기',lab:'온도 실험실',method:'작동 원리',evaluation:'평가',evidence:'근거',records:'실행 기록'};
 const door=$('door');
 const NUM={planner:'I',live:'II',method:'III',evaluation:'IV',evidence:'V',records:'VI'};
 function sweep(){const v=$('veil');if(!v||reduce)return;v.classList.remove('go');void v.offsetWidth;v.classList.add('go')}
 function navTone(){const h=location.hash.slice(1)||'home',c=document.querySelector(`.page[data-page="${h in PAGES?h:'home'}"] .cover,.page[data-page="${h in PAGES?h:'home'}"] .phead.photo`);document.body.classList.toggle('over',!!c&&scrollY<(c.offsetHeight-80))}
 addEventListener('scroll',navTone,{passive:true});
-function route(){let h=location.hash.slice(1);if(!(h in PAGES))h='home';document.body.classList.toggle('home',h==='home');document.body.classList.toggle('app',h==='ask'||(h==='live'&&$('detail').hidden));requestAnimationFrame(navTone);if(h==='evaluation')paintEval();if(h==='photo')phInit();if(h==='ask')askPrep();if(h==='records')paintReal();
+function route(){let h=location.hash.slice(1);if(!(h in PAGES))h='home';document.body.classList.toggle('home',h==='home');document.body.classList.toggle('app',h==='ask'||(h==='live'&&$('detail').hidden));requestAnimationFrame(navTone);if(h==='evaluation')paintEval();if(h==='photo')phInit();if(h==='ask')askPrep();if(h==='lab')labRun();if(h==='records')paintReal();
   for(const pg of document.querySelectorAll('.page'))pg.classList.toggle('on',pg.dataset.page===h);
   for(const a of document.querySelectorAll('[data-route]'))a.toggleAttribute('aria-current',a.dataset.route===h),a.dataset.route===h&&a.setAttribute('aria-current','page');
   const slot=h==='live'?$('slot-live'):$('slot-home');if(door.parentNode!==slot)slot.appendChild(door);
@@ -1264,6 +1432,39 @@ body.home .page.on{animation:fadein .5s ease}@keyframes fadein{from{opacity:0}to
 /* 앱 화면은 아래로 새지 않게 */
 body.app .foot,body.app .page.on>.wrap>.nextpage{display:none}
 body.app .page[data-page="live"]>.phead{display:none}
+
+/* 온도 실험실 */
+.lab-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lab-h{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+.lseg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.lseg button{min-height:40px;padding:0 16px;border-radius:99px;font-size:14px;background:var(--paper);border:1px solid var(--line)}
+.lseg button[aria-checked="true"]{background:var(--ink);color:#fbfaf7;border-color:var(--ink)}
+.lab-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:15px;margin-top:8px}
+.lab-row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--ink)}
+.lab-row output{font-family:"Noto Serif KR Variable","Noto Serif KR",serif;font-size:20px;font-variant-numeric:tabular-nums}
+.lab-note{font-size:14px;color:var(--mute);line-height:1.6;margin-top:8px}
+#lab-data{width:100%;font:15px/1.6 ui-monospace,Menlo,monospace;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--paper);margin-top:8px;resize:vertical}
+.lab-adv,.lab-math{margin-top:16px;font-size:14px}.lab-adv summary,.lab-math summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.lab-chart{width:100%;height:auto;display:block;margin-top:16px}
+.lab-chart text{font:12px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+.lab-chart .ax{stroke:var(--line)}.lab-chart .ln{fill:none;stroke:var(--ink);stroke-width:1.8}.lab-chart .ln2{fill:none;stroke:var(--tomato);stroke-width:1.8;stroke-dasharray:5 4}
+.lab-chart .ref{stroke:var(--leaf);stroke-dasharray:3 4}.lab-chart .now{stroke:var(--ink);stroke-width:1}.lab-chart .dot{fill:var(--ink)}
+.lab-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.lab-kpi>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px}.lab-kpi dt{font-size:13px;color:var(--mute)}.lab-kpi dd{font-family:"Noto Serif KR Variable","Noto Serif KR",serif;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lab-sum{margin-top:16px;font-size:15.5px;line-height:1.7}
+.lab-leg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:16px}.lab-leg span{display:inline-block;width:24px;height:0;border-top:2px solid var(--ink)}.lab-leg .k2{border-top:2px dashed var(--tomato);margin-left:16px}
+.lab-items{list-style:none;padding:0;margin:16px 0 0}
+.lab-items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lab-items b{font-size:16px}.lab-items .dd{font-variant-numeric:tabular-nums;text-align:right}
+.lab-items .sub{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.lab-items .early .dd{color:var(--tomato);font-weight:700}.lab-items .late .dd{color:var(--leaf);font-weight:700}
+.lab-items .warn{color:var(--tomato)}
+.lab-bip{margin-top:8px}.lab-bip svg{display:block;width:100%;height:auto}
+.lab-bip text{font:12px "Pretendard Variable",Pretendard,sans-serif;fill:var(--ink)}.lab-bip .m{fill:var(--mute)}
+.lab-bip .e{stroke:var(--ink);stroke-opacity:.35;fill:none}.lab-bip .w{fill:var(--tomato)}.lab-bip .x{fill:var(--tomato)}
+.fit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}#fit-data{width:100%;font:15px/1.6 ui-monospace,Menlo,monospace;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--paper);resize:vertical}.lseg button.go{background:var(--ink);color:#fbfaf7;border-color:var(--ink)}@media(max-width:860px){.fit-grid{grid-template-columns:1fr}}
+.lab-math ol{padding-left:20px;margin-top:8px}.lab-math li{margin-bottom:8px;line-height:1.7}.lab-ref{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.7}
+@media(max-width:860px){.lab-grid{grid-template-columns:1fr}.lab-kpi dd{font-size:24px}}
 /* 다듬기 */
 ::selection{background:#1f1c19;color:#fbfaf7}
 button{transition:transform .12s,background .2s,border-color .2s}button:active:not(:disabled){transform:scale(.98)}

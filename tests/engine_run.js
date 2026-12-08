@@ -9,6 +9,12 @@ const step = r => out.push(T(r));
 const PREFS = { 'pref:share': { share: false }, 'pref:breakfast': { breakfast: false }, 'pref:min': { min_alert_g: 3000 } };
 if (PREFS[mode]) { E.call('/api/profile', PREFS[mode]); for (const e of ['e1', 'e2', 'e8', 'e3']) step(E.call('/api/run/' + e));
   const st0 = E.call('/api/state'); console.log(JSON.stringify({ steps: out, pending: st0.pending && { meals: st0.pending.meals, share: st0.pending.share, left_g: st0.pending.left_g, waste_g: st0.pending.waste_g }, notices: st0.notices.map(n => n.text) })); process.exit(0); }
+if (mode === 'lab') { const res = [];
+  for (const e of ['e1', 'e2']) E.call('/api/run/' + e);
+  const st = E.call('/api/state'), f = st.fridge.filter(i => i.left > 0 && i.status === 'fresh');
+  for (const ov of [{}, { [f[0].id]: '2026-12-08' }, Object.fromEntries(f.map(i => [i.id, '2026-12-09']))]) { const r = E.call('/api/lab', { expiry: ov });
+    res.push([r.edf.grams, r.opt.grams, r.edf.waste.map(w => w.name), r.opt.waste.map(w => w.name), r.opt.assign.map(a => [a.at, a.ids]), r.slots.length]); }
+  console.log(JSON.stringify(res)); process.exit(0); }
 if (mode === 'receipts') { const rs = JSON.parse(fs.readFileSync(path.join(__dirname, '../eval/receipts.json'), 'utf8'));
   const res = rs.map((r, i) => { const t = E.call('/api/events', { type: 'mail', at: '2026-12-07T' + String(8 + i).padStart(2, '0') + ':00', sender: 'bench@example.org', subject: '[마켓] 주문 영수증', body: r.body }).trace;
     return [r.id, t.action, (t.route || []).map(x => [x.tier, x.result])]; });

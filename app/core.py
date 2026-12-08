@@ -368,6 +368,34 @@ def risk(state: dict, now: datetime, include_tentative: bool = False) -> dict:
             "assign": r["assign"], "slots": sl}
 
 
+def compare(state: dict, now: datetime, expiry: dict | None = None) -> dict:
+    """같은 장부를 그리디(EDF)와 최소비용 유량 두 방식으로 배정해 버려질 양을 나란히 낸다.
+    expiry는 {재료 id: 새 기한}으로, 온도 실험실이 예측한 기한을 넣어 볼 때 쓴다. 장부는 바꾸지 않는다."""
+    expiry = expiry or {}
+    dropped = (state.get("history") or {}).get("dropped") or {}
+    items = []
+    for i in state["fridge"]:
+        if i.get("unsure"):
+            continue
+        e = expiry.get(i["id"], i["expiry"])
+        if dropped.get(i["name"], 0) >= 2 and i["id"] not in expiry:
+            e = (d(e) - timedelta(days=1)).isoformat()
+        items.append({**i, "expiry": e})
+    live = [i for i in items if i["status"] == "fresh" and i["left"] > 0]
+    out = {"slots": [], "items": [{"id": i["id"], "name": i["name"], "expiry": i["expiry"], "left": i["left"]} for i in live]}
+    if not live:
+        for k in ("edf", "opt"):
+            out[k] = {"assign": [], "waste": [], "grams": 0, "co2": 0.0}
+        return out
+    sl = slots(state["profile"], state["calendar"], now, max(d(i["expiry"]) for i in live), False)
+    out["slots"] = sl
+    for k, f in (("edf", edf), ("opt", assign_optimal)):
+        r = f(items, sl, state["profile"]["per_meal"])
+        w = waste_of(items, r["left"])
+        out[k] = {"assign": r["assign"], "waste": w, "grams": sum(x["grams"] for x in w), "co2": round(sum(x["co2"] or 0 for x in w), 3)}
+    return out
+
+
 def remedy(state: dict, now: datetime) -> dict:
     """냉동할 수 있는 것은 냉동하고 남는 것만 나눔으로 돌린 뒤 식단을 다시 짠다."""
     before = risk(state, now)
